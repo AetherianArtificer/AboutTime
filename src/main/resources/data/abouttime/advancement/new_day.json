@@ -1,0 +1,17 @@
+{
+  "parent": "abouttime:root",
+  "display": {
+    "icon": { "id": "minecraft:sunflower" },
+    "title": { "translate": "advancement.abouttime.new_day.title" },
+    "description": { "translate": "advancement.abouttime.new_day.description" },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

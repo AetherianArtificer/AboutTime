@@ -1,0 +1,17 @@
+{
+  "parent": "abouttime:new_day",
+  "display": {
+    "icon": { "id": "minecraft:oak_sapling" },
+    "title": { "translate": "advancement.abouttime.new_season.title" },
+    "description": { "translate": "advancement.abouttime.new_season.description" },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

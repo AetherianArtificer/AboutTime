@@ -1,0 +1,22 @@
+{
+  "parent": "abouttime:root",
+  "display": {
+    "icon": { "id": "abouttime:calendar" },
+    "title": { "translate": "advancement.abouttime.craft_calendar.title" },
+    "description": { "translate": "advancement.abouttime.craft_calendar.description" },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_calendar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          { "items": ["abouttime:calendar"] }
+        ]
+      }
+    }
+  }
+}

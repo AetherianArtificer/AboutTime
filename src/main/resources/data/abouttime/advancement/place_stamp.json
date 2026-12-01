@@ -1,0 +1,17 @@
+{
+  "parent": "abouttime:open_calendar",
+  "display": {
+    "icon": { "id": "minecraft:ink_sac" },
+    "title": { "translate": "advancement.abouttime.place_stamp.title" },
+    "description": { "translate": "advancement.abouttime.place_stamp.description" },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

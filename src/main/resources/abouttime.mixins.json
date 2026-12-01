@@ -1,0 +1,17 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.aetherianartificer.abouttime.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "compat.timekeeper.TimekeeperQueryProcMixin",
+    "compat.timekeeper.TimekeeperReturnTimeMixin"
+  ],
+  "client": [
+    "compat.stardewhud.StardewHudDateMixin",
+    "compat.stardewhud.StardewHudSeasonMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "abouttime:calendar/v1",
+  "display_name": { "translate": "calendar_profile.abouttime.tfc.name" },
+  "days_per_week": 7,
+  "weekdays": [
+    { "long": { "translate": "calendar_profile.abouttime.default.weekday.monday" },
+      "short": { "translate": "calendar_profile.abouttime.default.weekday.monday.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.default.weekday.tuesday" },
+      "short": { "translate": "calendar_profile.abouttime.default.weekday.tuesday.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.default.weekday.wednesday" },
+      "short": { "translate": "calendar_profile.abouttime.default.weekday.wednesday.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.default.weekday.thursday" },
+      "short": { "translate": "calendar_profile.abouttime.default.weekday.thursday.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.default.weekday.friday" },
+      "short": { "translate": "calendar_profile.abouttime.default.weekday.friday.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.default.weekday.saturday" },
+      "short": { "translate": "calendar_profile.abouttime.default.weekday.saturday.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.default.weekday.sunday" },
+      "short": { "translate": "calendar_profile.abouttime.default.weekday.sunday.short" } }
+  ],
+  "months": [
+    { "days": 8, "common_name": { "translate": "calendar_profile.abouttime.tfc.month.january"   } },
+    { "days": 8, "common_name": { "translate": "calendar_profile.abouttime.tfc.month.february"  } },
+    { "days": 8, "common_name": { "translate": "calendar_profile.abouttime.tfc.month.march"     } },
+    { "days": 8, "common_name": { "translate": "calendar_profile.abouttime.tfc.month.april"     } },
+    { "days": 8, "common_name": { "translate": "calendar_profile.abouttime.tfc.month.may"       } },
+    { "days": 8, "common_name": { "translate": "calendar_profile.abouttime.tfc.month.june"      } },
+    { "days": 8, "common_name": { "translate": "calendar_profile.abouttime.tfc.month.july"      } },
+    { "days": 8, "common_name": { "translate": "calendar_profile.abouttime.tfc.month.august"    } },
+    { "days": 8, "common_name": { "translate": "calendar_profile.abouttime.tfc.month.september" } },
+    { "days": 8, "common_name": { "translate": "calendar_profile.abouttime.tfc.month.october"   } },
+    { "days": 8, "common_name": { "translate": "calendar_profile.abouttime.tfc.month.november"  } },
+    { "days": 8, "common_name": { "translate": "calendar_profile.abouttime.tfc.month.december"  } }
+  ]
+}

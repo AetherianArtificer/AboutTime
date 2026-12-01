@@ -1,0 +1,17 @@
+{
+  "display": {
+    "icon": { "id": "abouttime:calendar" },
+    "title": { "translate": "advancement.abouttime.root.title" },
+    "description": { "translate": "advancement.abouttime.root.description" },
+    "background": "minecraft:textures/block/oak_planks.png",
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "entered": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

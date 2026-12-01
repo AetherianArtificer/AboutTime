@@ -1,0 +1,81 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "minecraft:block/dark_oak_planks",
+    "frame": "minecraft:block/dark_oak_planks",
+    "banner": "minecraft:block/red_terracotta",
+    "tile": "minecraft:block/white_concrete"
+  },
+  "elements": [
+    {
+      "name": "frame_north",
+      "from": [0.5, 0, 0.5],
+      "to":   [15.5, 1, 2.5],
+      "faces": {
+        "north": { "texture": "#frame" },
+        "south": { "texture": "#frame" },
+        "east":  { "texture": "#frame" },
+        "west":  { "texture": "#frame" },
+        "up":    { "texture": "#frame" },
+        "down":  { "texture": "#frame" }
+      }
+    },
+    {
+      "name": "frame_south",
+      "from": [0.5, 0, 13.5],
+      "to":   [15.5, 1, 15.5],
+      "faces": {
+        "north": { "texture": "#frame" },
+        "south": { "texture": "#frame" },
+        "east":  { "texture": "#frame" },
+        "west":  { "texture": "#frame" },
+        "up":    { "texture": "#frame" },
+        "down":  { "texture": "#frame" }
+      }
+    },
+    {
+      "name": "frame_west",
+      "from": [0.5, 0, 2.5],
+      "to":   [2.5, 1, 13.5],
+      "faces": {
+        "north": { "texture": "#frame" },
+        "south": { "texture": "#frame" },
+        "east":  { "texture": "#frame" },
+        "west":  { "texture": "#frame" },
+        "up":    { "texture": "#frame" },
+        "down":  { "texture": "#frame" }
+      }
+    },
+    {
+      "name": "frame_east",
+      "from": [13.5, 0, 2.5],
+      "to":   [15.5, 1, 13.5],
+      "faces": {
+        "north": { "texture": "#frame" },
+        "south": { "texture": "#frame" },
+        "east":  { "texture": "#frame" },
+        "west":  { "texture": "#frame" },
+        "up":    { "texture": "#frame" },
+        "down":  { "texture": "#frame" }
+      }
+    },
+    {
+      "name": "tile_inset",
+      "from": [2.5, 0, 2.5],
+      "to":   [13.5, 0.5, 10.5],
+      "faces": {
+        "up":   { "texture": "#tile" },
+        "down": { "texture": "#frame" }
+      }
+    },
+    {
+      "name": "banner_inset",
+      "from": [2.5, 0, 10.5],
+      "to":   [13.5, 0.5, 13.5],
+      "faces": {
+        "up":   { "texture": "#banner" },
+        "down": { "texture": "#frame" }
+      }
+    }
+  ]
+}

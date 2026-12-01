@@ -1,0 +1,39 @@
+modLoader = "javafml"
+loaderVersion = "[47,)"
+license = "GPL-3.0"
+
+[[mixins]]
+config = "abouttime.mixins.json"
+
+[[mods]]
+modId = "abouttime"
+version = "${version}"
+displayName = "About Time"
+authors = "AetherianArtificer"
+description = '''A standalone calendar, seasons, holidays, and world-time mod for Minecraft.'''
+logoFile = "abouttime-title.png"
+
+[modproperties.abouttime]
+catalogueImageIcon = "abouttime-logo.png"
+
+[[dependencies.abouttime]]
+modId = "forge"
+mandatory = true
+versionRange = "[47.3,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.abouttime]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[1.20.1,1.21)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.abouttime]]
+modId = "switchboard"
+mandatory = true
+# Bundled as jar in jar; the shared world-setup wizard About Time's world settings live in.
+versionRange = "[${switchboard_version},)"
+ordering = "AFTER"
+side = "BOTH"

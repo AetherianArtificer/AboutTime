@@ -1,0 +1,17 @@
+{
+  "parent": "abouttime:new_season",
+  "display": {
+    "icon": { "id": "minecraft:nether_star" },
+    "title": { "translate": "advancement.abouttime.new_year.title" },
+    "description": { "translate": "advancement.abouttime.new_year.description" },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

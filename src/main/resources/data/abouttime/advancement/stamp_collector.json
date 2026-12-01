@@ -1,0 +1,17 @@
+{
+  "parent": "abouttime:place_stamp",
+  "display": {
+    "icon": { "id": "minecraft:writable_book" },
+    "title": { "translate": "advancement.abouttime.stamp_collector.title" },
+    "description": { "translate": "advancement.abouttime.stamp_collector.description" },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

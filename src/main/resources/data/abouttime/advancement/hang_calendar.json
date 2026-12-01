@@ -1,0 +1,17 @@
+{
+  "parent": "abouttime:craft_calendar",
+  "display": {
+    "icon": { "id": "minecraft:item_frame" },
+    "title": { "translate": "advancement.abouttime.hang_calendar.title" },
+    "description": { "translate": "advancement.abouttime.hang_calendar.description" },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

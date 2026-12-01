@@ -1,0 +1,40 @@
+{
+  "schema": "abouttime:calendar/v1",
+  "display_name": { "translate": "calendar_profile.abouttime.default.name" },
+  "days_per_week": 7,
+  "weekdays": [
+    { "long": { "translate": "calendar_profile.abouttime.default.weekday.monday" },
+      "short": { "translate": "calendar_profile.abouttime.default.weekday.monday.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.default.weekday.tuesday" },
+      "short": { "translate": "calendar_profile.abouttime.default.weekday.tuesday.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.default.weekday.wednesday" },
+      "short": { "translate": "calendar_profile.abouttime.default.weekday.wednesday.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.default.weekday.thursday" },
+      "short": { "translate": "calendar_profile.abouttime.default.weekday.thursday.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.default.weekday.friday" },
+      "short": { "translate": "calendar_profile.abouttime.default.weekday.friday.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.default.weekday.saturday" },
+      "short": { "translate": "calendar_profile.abouttime.default.weekday.saturday.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.default.weekday.sunday" },
+      "short": { "translate": "calendar_profile.abouttime.default.weekday.sunday.short" } }
+  ],
+  "months": [
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.default.month.january"   } },
+    { "days": 28, "common_name": { "translate": "calendar_profile.abouttime.default.month.february"  } },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.default.month.march"     } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.default.month.april"     } },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.default.month.may"       } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.default.month.june"      } },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.default.month.july"      } },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.default.month.august"    } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.default.month.september" } },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.default.month.october"   } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.default.month.november"  } },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.default.month.december"  } }
+  ],
+  "leap_rules": [
+    { "when": { "year_mod": 4,   "equals": 0 }, "add_day_to_month":      2 },
+    { "when": { "year_mod": 100, "equals": 0 }, "subtract_day_from_month": 2 },
+    { "when": { "year_mod": 400, "equals": 0 }, "add_day_to_month":      2 }
+  ]
+}

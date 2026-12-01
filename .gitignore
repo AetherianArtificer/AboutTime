@@ -1,0 +1,44 @@
+# Gradle
+.gradle/
+.gradle-user/
+.gradle-local/
+.mise-cache/
+.mise-state/
+.cache/
+build/
+run/
+runs/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+bin/
+out/
+
+# Compiled class files
+*.class
+
+# Logs
+logs/
+*.log
+*.log.gz
+hs_err_pid*
+replay_pid*
+
+# OS
+.DS_Store
+Thumbs.db
+
+.tmp/
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+libs/
+tools/
+/versions/1.20.1-forge
+/versions
