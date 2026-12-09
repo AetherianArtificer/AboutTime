@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_calendar": {
+      "conditions": {
+        "items": [
+          {
+            "items": ["abouttime:calendar"]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "abouttime:calendar_framing"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_calendar"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "abouttime:calendar_framing"
+    ]
+  }
+}

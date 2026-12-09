@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "running=false,powered=false": { "model": "abouttime:block/hourglass_idle" },
+    "running=true,powered=false":  { "model": "abouttime:block/hourglass_running" },
+    "running=false,powered=true":  { "model": "abouttime:block/hourglass_done" },
+    "running=true,powered=true":   { "model": "abouttime:block/hourglass_done" }
+  }
+}

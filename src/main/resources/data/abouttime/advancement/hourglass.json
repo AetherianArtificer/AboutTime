@@ -1,0 +1,17 @@
+{
+  "parent": "abouttime:root",
+  "display": {
+    "icon": { "id": "abouttime:hourglass" },
+    "title": { "translate": "advancement.abouttime.hourglass.title" },
+    "description": { "translate": "advancement.abouttime.hourglass.description" },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

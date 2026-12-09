@@ -2,6 +2,7 @@ package com.aetherianartificer.abouttime.calendar;
 
 import org.jetbrains.annotations.Nullable;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -19,7 +20,36 @@ public final class LeapEngine {
 
     private static final ConcurrentMap<CacheKey, ConcurrentMap<Integer, YearLayout>> CACHE = new ConcurrentHashMap<>();
 
+    private static final int[] GREGORIAN_MONTH_DAYS = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+
     private LeapEngine() {}
+
+    /**
+     * Weekday index (0 = Monday .. 6 = Sunday) of {@code worldDay == 0} (January 1 of {@code epochYearOffset}).
+     * For unstretched proleptic Gregorian profiles, aligns {@code worldDay == 0} to the true real-world day of week
+     * of January 1 in {@code epochYearOffset} so every date across past, present, and future years matches real
+     * Gregorian weekdays. Non-Gregorian and season-stretched profiles remain anchored at 0.
+     */
+    public static int weekdayOffset(@Nullable CalendarProfile profile, int epochYearOffset) {
+        if (!isGregorianLayout(profile)) return 0;
+        int clampedYear = Math.max(-999_999_999, Math.min(999_999_999, epochYearOffset));
+        return LocalDate.of(clampedYear, 1, 1).getDayOfWeek().getValue() - 1;
+    }
+
+    public static boolean isGregorianLayout(@Nullable CalendarProfile profile) {
+        if (profile == null || profile.daysPerWeek() != 7 || CalendarStretch.isStretched(profile)) return false;
+        List<MonthDef> base = profile.months();
+        if (base.size() != GREGORIAN_MONTH_DAYS.length) return false;
+        for (int i = 0; i < GREGORIAN_MONTH_DAYS.length; i++) {
+            if (base.get(i).days() != GREGORIAN_MONTH_DAYS[i]) return false;
+        }
+        List<LeapRule> rules = profile.leapRules();
+        if (rules == null || rules.isEmpty()) return false;
+        return daysInYear(base, rules, 2000) == 366
+                && daysInYear(base, rules, 1900) == 365
+                && daysInYear(base, rules, 2024) == 366
+                && daysInYear(base, rules, 2026) == 365;
+    }
 
     public static YearLayout layoutForYear(List<MonthDef> baseMonths, @Nullable List<LeapRule> leapRules, int year) {
         if (leapRules == null || leapRules.isEmpty()) {

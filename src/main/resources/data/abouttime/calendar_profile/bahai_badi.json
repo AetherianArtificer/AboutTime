@@ -1,0 +1,53 @@
+{
+  "schema": "abouttime:calendar/v1",
+  "display_name": { "translate": "calendar_profile.abouttime.bahai_badi.name" },
+  "days_per_week": 7,
+  "weekdays": [
+    { "long": { "translate": "calendar_profile.abouttime.bahai_badi.weekday.jalal" },
+      "short": { "translate": "calendar_profile.abouttime.bahai_badi.weekday.jalal.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.bahai_badi.weekday.jamal" },
+      "short": { "translate": "calendar_profile.abouttime.bahai_badi.weekday.jamal.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.bahai_badi.weekday.kamal" },
+      "short": { "translate": "calendar_profile.abouttime.bahai_badi.weekday.kamal.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.bahai_badi.weekday.fidal" },
+      "short": { "translate": "calendar_profile.abouttime.bahai_badi.weekday.fidal.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.bahai_badi.weekday.idal" },
+      "short": { "translate": "calendar_profile.abouttime.bahai_badi.weekday.idal.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.bahai_badi.weekday.istijlal" },
+      "short": { "translate": "calendar_profile.abouttime.bahai_badi.weekday.istijlal.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.bahai_badi.weekday.istiqlal" },
+      "short": { "translate": "calendar_profile.abouttime.bahai_badi.weekday.istiqlal.short" } }
+  ],
+  "months": [
+    { "days": 19, "common_name": { "translate": "calendar_profile.abouttime.bahai_badi.month.baha"       } },
+    { "days": 19, "common_name": { "translate": "calendar_profile.abouttime.bahai_badi.month.jalal"      } },
+    { "days": 19, "common_name": { "translate": "calendar_profile.abouttime.bahai_badi.month.jamal"      } },
+    { "days": 19, "common_name": { "translate": "calendar_profile.abouttime.bahai_badi.month.azamat"     } },
+    { "days": 19, "common_name": { "translate": "calendar_profile.abouttime.bahai_badi.month.nur"        } },
+    { "days": 19, "common_name": { "translate": "calendar_profile.abouttime.bahai_badi.month.rahmat"     } },
+    { "days": 19, "common_name": { "translate": "calendar_profile.abouttime.bahai_badi.month.kalimat"    } },
+    { "days": 19, "common_name": { "translate": "calendar_profile.abouttime.bahai_badi.month.kamal"      } },
+    { "days": 19, "common_name": { "translate": "calendar_profile.abouttime.bahai_badi.month.asma"       } },
+    { "days": 19, "common_name": { "translate": "calendar_profile.abouttime.bahai_badi.month.izzat"      } },
+    { "days": 19, "common_name": { "translate": "calendar_profile.abouttime.bahai_badi.month.mashiyyat"  } },
+    { "days": 19, "common_name": { "translate": "calendar_profile.abouttime.bahai_badi.month.ilm"        } },
+    { "days": 19, "common_name": { "translate": "calendar_profile.abouttime.bahai_badi.month.qudrat"     } },
+    { "days": 19, "common_name": { "translate": "calendar_profile.abouttime.bahai_badi.month.qawl"       } },
+    { "days": 19, "common_name": { "translate": "calendar_profile.abouttime.bahai_badi.month.masail"     } },
+    { "days": 19, "common_name": { "translate": "calendar_profile.abouttime.bahai_badi.month.sharaf"     } },
+    { "days": 19, "common_name": { "translate": "calendar_profile.abouttime.bahai_badi.month.sultan"     } },
+    { "days": 19, "common_name": { "translate": "calendar_profile.abouttime.bahai_badi.month.mulk"       } },
+    { "days":  4, "common_name": { "translate": "calendar_profile.abouttime.bahai_badi.month.ayyam_i_ha" } },
+    { "days": 19, "common_name": { "translate": "calendar_profile.abouttime.bahai_badi.month.ala"        } }
+  ],
+  "eras": [
+    { "name": { "translate": "calendar_profile.abouttime.bahai_badi.era.be" },
+      "start_year": 1844,
+      "first_year_displayed_as": 1,
+      "direction": "ascending" }
+  ],
+  "leap_rules": [
+    { "when": { "year_mod": 33, "in": [1, 5, 9, 13, 17, 22, 26, 30] },
+      "add_day_to_month": 19 }
+  ]
+}

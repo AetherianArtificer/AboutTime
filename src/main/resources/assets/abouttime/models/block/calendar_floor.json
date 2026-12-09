@@ -3,8 +3,8 @@
   "textures": {
     "particle": "minecraft:block/dark_oak_planks",
     "frame": "minecraft:block/dark_oak_planks",
-    "banner": "minecraft:block/red_terracotta",
-    "tile": "minecraft:block/white_concrete"
+    "banner": "abouttime:block/calendar_banner",
+    "tile": "abouttime:block/calendar_page"
   },
   "elements": [
     {
@@ -64,7 +64,7 @@
       "from": [2.5, 0, 2.5],
       "to":   [13.5, 0.5, 10.5],
       "faces": {
-        "up":   { "texture": "#tile" },
+        "up":   { "uv": [0, 0, 16, 16], "texture": "#tile" },
         "down": { "texture": "#frame" }
       }
     },
@@ -73,7 +73,7 @@
       "from": [2.5, 0, 10.5],
       "to":   [13.5, 0.5, 13.5],
       "faces": {
-        "up":   { "texture": "#banner" },
+        "up":   { "uv": [0, 0, 16, 16], "texture": "#banner" },
         "down": { "texture": "#frame" }
       }
     }

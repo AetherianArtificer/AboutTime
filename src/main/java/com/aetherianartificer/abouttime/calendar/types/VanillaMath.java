@@ -26,7 +26,8 @@ public class VanillaMath implements CalendarType {
         long day = worldDay + CalendarStretch.shift(server, profile);
         LeapEngine.Split split = LeapEngine.splitWorldDay(profile.months(), profile.leapRules(),
                 day, epochYearOffset);
-        int dayOfWeek = (int) Math.floorMod(worldDay, (long) dpw);
+        int weekdayOffset = LeapEngine.weekdayOffset(profile, epochYearOffset);
+        int dayOfWeek = (int) Math.floorMod(worldDay + weekdayOffset, (long) dpw);
         Season season = server != null
                 && worldDay == WorldCalendarSavedData.get(server).worldDayCounter()
                 ? SeasonClock.season(server) : null;

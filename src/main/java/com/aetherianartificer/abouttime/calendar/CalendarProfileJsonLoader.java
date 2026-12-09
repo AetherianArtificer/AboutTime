@@ -51,7 +51,7 @@ public final class CalendarProfileJsonLoader extends SimpleJsonResourceReloadLis
         LOGGER.info("Loaded {} calendar profiles ({} sidecar lang entries)", parsed.size(), langIndex.size());
     }
 
-    private static CalendarProfile parseProfile(ResourceLocation file, JsonObject obj, Map<String, String> langIndex) {
+    static CalendarProfile parseProfile(ResourceLocation file, JsonObject obj, Map<String, String> langIndex) {
         AboutTimeSchema.validate(obj, "abouttime:calendar/v1", "townstead:calendar/v1");
         Component displayName = DataPackLang.parseComponent(obj.get("display_name"), file.toString(), langIndex);
         int daysPerWeek = GsonHelper.getAsInt(obj, "days_per_week", 7);

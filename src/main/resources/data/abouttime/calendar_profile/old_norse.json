@@ -1,0 +1,35 @@
+{
+  "schema": "abouttime:calendar/v1",
+  "display_name": { "translate": "calendar_profile.abouttime.old_norse.name" },
+  "days_per_week": 7,
+  "weekdays": [
+    { "long": { "translate": "calendar_profile.abouttime.old_norse.weekday.sunnudagr" },
+      "short": { "translate": "calendar_profile.abouttime.old_norse.weekday.sunnudagr.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.old_norse.weekday.manadagr" },
+      "short": { "translate": "calendar_profile.abouttime.old_norse.weekday.manadagr.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.old_norse.weekday.tysdagr" },
+      "short": { "translate": "calendar_profile.abouttime.old_norse.weekday.tysdagr.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.old_norse.weekday.odinsdagr" },
+      "short": { "translate": "calendar_profile.abouttime.old_norse.weekday.odinsdagr.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.old_norse.weekday.thorsdagr" },
+      "short": { "translate": "calendar_profile.abouttime.old_norse.weekday.thorsdagr.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.old_norse.weekday.frjadagr" },
+      "short": { "translate": "calendar_profile.abouttime.old_norse.weekday.frjadagr.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.old_norse.weekday.laugardagr" },
+      "short": { "translate": "calendar_profile.abouttime.old_norse.weekday.laugardagr.short" } }
+  ],
+  "months": [
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.old_norse.month.gormanudr"   } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.old_norse.month.ylir"        } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.old_norse.month.morsugr"     } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.old_norse.month.thorri"      } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.old_norse.month.goi"         } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.old_norse.month.einmanudr"   } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.old_norse.month.harpa"       } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.old_norse.month.skerpla"     } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.old_norse.month.solmanudr"   } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.old_norse.month.heyannir"    } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.old_norse.month.tvimanudr"   } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.old_norse.month.haustmanudr" } }
+  ]
+}

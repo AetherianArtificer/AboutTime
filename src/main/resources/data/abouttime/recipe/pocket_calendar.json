@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "tag": "abouttime:calendars" },
+    { "item": "minecraft:leather" }
+  ],
+  "result": {
+    "id": "abouttime:pocket_calendar",
+    "count": 1
+  }
+}

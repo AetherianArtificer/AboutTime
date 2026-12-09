@@ -10,11 +10,17 @@ import java.lang.reflect.Method;
 import java.util.Optional;
 
 public final class TimeControlBridge {
-    private static final String HOURGLASS_MOD_ID = "hourglass";
-    private static final String TIMECONTROL_MOD_ID = "timecontrol";
-    private static final String BETTERDAYS_MOD_ID = "betterdays";
+    public static final String HOURGLASS_MOD_ID = "hourglass";
+    public static final String TIMECONTROL_MOD_ID = "timecontrol";
+    public static final String BETTERDAYS_MOD_ID = "betterdays";
 
     private TimeControlBridge() {}
+
+    public static boolean isExternalTimeModLoaded() {
+        return ModCompat.isLoaded(HOURGLASS_MOD_ID)
+                || ModCompat.isLoaded(TIMECONTROL_MOD_ID)
+                || ModCompat.isLoaded(BETTERDAYS_MOD_ID);
+    }
 
     public static void registerAll() {
         if (ModCompat.isLoaded(HOURGLASS_MOD_ID)) {
@@ -119,6 +125,16 @@ public final class TimeControlBridge {
 
     private static double readStaticConfigNumber(Class<?> cls, String nameA, String nameB, double fallback) {
         for (String name : new String[]{nameA, nameB}) {
+            try {
+                Method m = cls.getMethod(name);
+                Object val = m.invoke(null);
+                if (val instanceof Number n) return n.doubleValue();
+                if (val != null) {
+                    Method get = val.getClass().getMethod("get");
+                    Object inner = get.invoke(val);
+                    if (inner instanceof Number n) return n.doubleValue();
+                }
+            } catch (Throwable ignored) {}
             try {
                 Field f = cls.getField(name);
                 Object val = f.get(null);

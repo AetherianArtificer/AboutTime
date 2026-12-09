@@ -1,0 +1,25 @@
+{
+  "schema": "abouttime:calendar/v1",
+  "display_name": { "translate": "calendar_profile.abouttime.maya_haab.name" },
+  "days_per_week": 5,
+  "months": [
+    { "days": 20, "common_name": { "translate": "calendar_profile.abouttime.maya_haab.month.pop"      } },
+    { "days": 20, "common_name": { "translate": "calendar_profile.abouttime.maya_haab.month.wo"       } },
+    { "days": 20, "common_name": { "translate": "calendar_profile.abouttime.maya_haab.month.sip"      } },
+    { "days": 20, "common_name": { "translate": "calendar_profile.abouttime.maya_haab.month.sotz"     } },
+    { "days": 20, "common_name": { "translate": "calendar_profile.abouttime.maya_haab.month.sek"      } },
+    { "days": 20, "common_name": { "translate": "calendar_profile.abouttime.maya_haab.month.xul"      } },
+    { "days": 20, "common_name": { "translate": "calendar_profile.abouttime.maya_haab.month.yaxkin"   } },
+    { "days": 20, "common_name": { "translate": "calendar_profile.abouttime.maya_haab.month.mol"      } },
+    { "days": 20, "common_name": { "translate": "calendar_profile.abouttime.maya_haab.month.chen"     } },
+    { "days": 20, "common_name": { "translate": "calendar_profile.abouttime.maya_haab.month.yax"      } },
+    { "days": 20, "common_name": { "translate": "calendar_profile.abouttime.maya_haab.month.sak"      } },
+    { "days": 20, "common_name": { "translate": "calendar_profile.abouttime.maya_haab.month.keh"      } },
+    { "days": 20, "common_name": { "translate": "calendar_profile.abouttime.maya_haab.month.mak"      } },
+    { "days": 20, "common_name": { "translate": "calendar_profile.abouttime.maya_haab.month.kankin"   } },
+    { "days": 20, "common_name": { "translate": "calendar_profile.abouttime.maya_haab.month.muwan"    } },
+    { "days": 20, "common_name": { "translate": "calendar_profile.abouttime.maya_haab.month.pax"      } },
+    { "days": 20, "common_name": { "translate": "calendar_profile.abouttime.maya_haab.month.kayab"    } },
+    { "days": 20, "common_name": { "translate": "calendar_profile.abouttime.maya_haab.month.kumku"    } }
+  ]
+}

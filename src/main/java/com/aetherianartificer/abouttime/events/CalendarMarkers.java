@@ -3,6 +3,7 @@ package com.aetherianartificer.abouttime.events;
 import com.aetherianartificer.abouttime.calendar.AboutTimeCalendar;
 import com.aetherianartificer.abouttime.calendar.CalendarDate;
 import com.aetherianartificer.abouttime.calendar.CalendarProfile;
+import com.aetherianartificer.abouttime.calendar.LeapEngine;
 import com.aetherianartificer.abouttime.calendar.MonthDef;
 import com.aetherianartificer.abouttime.compat.calendar.CalendarCompat;
 import net.minecraft.resources.ResourceLocation;
@@ -91,6 +92,7 @@ public final class CalendarMarkers {
         int daysInMonth = yearMonths.get(monthIndex - 1).days();
         long firstDayWorld = AboutTimeCalendar.worldDayForDate(server, year, monthIndex, 1);
         int dpw = Math.max(1, profile.daysPerWeek());
+        int weekdayOffset = LeapEngine.weekdayOffset(profile, AboutTimeCalendar.epochYearOffset(server));
         ResourceLocation activeCanon = CalendarCompat.canonicalize(profile.id());
 
         List<CalendarMarker> out = new ArrayList<>();
@@ -103,7 +105,7 @@ public final class CalendarMarkers {
                 }
             }
             for (int d = 1; d <= daysInMonth; d++) {
-                int dow = (int) Math.floorMod(firstDayWorld + (d - 1), (long) dpw);
+                int dow = (int) Math.floorMod(firstDayWorld + (d - 1) + weekdayOffset, (long) dpw);
                 if (def.rule().matches(server, profile, year, monthIndex, d, dow)) {
                     out.add(CalendarMarker.fromComponents(
                             def.id().toString(),

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " Q ",
+    "RCR",
+    "WWW"
+  ],
+  "key": {
+    "Q": { "item": "minecraft:quartz" },
+    "R": { "item": "minecraft:redstone" },
+    "C": { "tag": "abouttime:calendars" },
+    "W": { "tag": "minecraft:wooden_slabs" }
+  },
+  "result": {
+    "id": "abouttime:date_detector",
+    "count": 1
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "abouttime:calendar/v1",
+  "display_name": { "translate": "calendar_profile.abouttime.japanese_imperial.name" },
+  "days_per_week": 7,
+  "weekdays": [
+    { "long": { "translate": "calendar_profile.abouttime.japanese_imperial.weekday.nichi" },
+      "short": { "translate": "calendar_profile.abouttime.japanese_imperial.weekday.nichi.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.japanese_imperial.weekday.getsu" },
+      "short": { "translate": "calendar_profile.abouttime.japanese_imperial.weekday.getsu.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.japanese_imperial.weekday.ka" },
+      "short": { "translate": "calendar_profile.abouttime.japanese_imperial.weekday.ka.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.japanese_imperial.weekday.sui" },
+      "short": { "translate": "calendar_profile.abouttime.japanese_imperial.weekday.sui.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.japanese_imperial.weekday.moku" },
+      "short": { "translate": "calendar_profile.abouttime.japanese_imperial.weekday.moku.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.japanese_imperial.weekday.kin" },
+      "short": { "translate": "calendar_profile.abouttime.japanese_imperial.weekday.kin.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.japanese_imperial.weekday.do" },
+      "short": { "translate": "calendar_profile.abouttime.japanese_imperial.weekday.do.short" } }
+  ],
+  "months": [
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.japanese_imperial.month.mutsuki"   } },
+    { "days": 28, "common_name": { "translate": "calendar_profile.abouttime.japanese_imperial.month.kisaragi"  } },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.japanese_imperial.month.yayoi"     } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.japanese_imperial.month.uzuki"     } },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.japanese_imperial.month.satsuki"   } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.japanese_imperial.month.minazuki"  } },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.japanese_imperial.month.fumizuki"  } },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.japanese_imperial.month.hazuki"    } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.japanese_imperial.month.nagatsuki" } },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.japanese_imperial.month.kannazuki" } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.japanese_imperial.month.shimotsuki"} },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.japanese_imperial.month.shiwasu"   } }
+  ],
+  "eras": [
+    { "name": { "translate": "calendar_profile.abouttime.japanese_imperial.era.meiji"  },
+      "start_year": 1868, "first_year_displayed_as": 1, "direction": "ascending" },
+    { "name": { "translate": "calendar_profile.abouttime.japanese_imperial.era.taisho" },
+      "start_year": 1912, "first_year_displayed_as": 1, "direction": "ascending" },
+    { "name": { "translate": "calendar_profile.abouttime.japanese_imperial.era.showa" },
+      "start_year": 1926, "first_year_displayed_as": 1, "direction": "ascending" },
+    { "name": { "translate": "calendar_profile.abouttime.japanese_imperial.era.heisei" },
+      "start_year": 1989, "first_year_displayed_as": 1, "direction": "ascending" },
+    { "name": { "translate": "calendar_profile.abouttime.japanese_imperial.era.reiwa" },
+      "start_year": 2019, "first_year_displayed_as": 1, "direction": "ascending" }
+  ],
+  "formats": {
+    "long":         { "translate": "calendar_profile.abouttime.japanese_imperial.format.long" },
+    "medium":       { "translate": "calendar_profile.abouttime.japanese_imperial.format.medium" },
+    "with_weekday": { "translate": "calendar_profile.abouttime.japanese_imperial.format.with_weekday" }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "abouttime:calendar/v1",
+  "display_name": { "translate": "calendar_profile.abouttime.byzantine.name" },
+  "days_per_week": 7,
+  "weekdays": [
+    { "long": { "translate": "calendar_profile.abouttime.byzantine.weekday.kyriake" },
+      "short": { "translate": "calendar_profile.abouttime.byzantine.weekday.kyriake.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.byzantine.weekday.deutera" },
+      "short": { "translate": "calendar_profile.abouttime.byzantine.weekday.deutera.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.byzantine.weekday.trite" },
+      "short": { "translate": "calendar_profile.abouttime.byzantine.weekday.trite.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.byzantine.weekday.tetarte" },
+      "short": { "translate": "calendar_profile.abouttime.byzantine.weekday.tetarte.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.byzantine.weekday.pempte" },
+      "short": { "translate": "calendar_profile.abouttime.byzantine.weekday.pempte.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.byzantine.weekday.paraskeue" },
+      "short": { "translate": "calendar_profile.abouttime.byzantine.weekday.paraskeue.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.byzantine.weekday.sabbaton" },
+      "short": { "translate": "calendar_profile.abouttime.byzantine.weekday.sabbaton.short" } }
+  ],
+  "months": [
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.byzantine.month.september" } },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.byzantine.month.october"   } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.byzantine.month.november"  } },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.byzantine.month.december"  } },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.byzantine.month.january"   } },
+    { "days": 28, "common_name": { "translate": "calendar_profile.abouttime.byzantine.month.february"  } },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.byzantine.month.march"     } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.byzantine.month.april"     } },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.byzantine.month.may"       } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.byzantine.month.june"      } },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.byzantine.month.july"      } },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.byzantine.month.august"    } }
+  ],
+  "eras": [
+    { "name": { "translate": "calendar_profile.abouttime.byzantine.era.am" },
+      "start_year": -5508,
+      "first_year_displayed_as": 1,
+      "direction": "ascending" }
+  ],
+  "formats": {
+    "long":         { "translate": "calendar_profile.abouttime.byzantine.format.long" },
+    "with_weekday": { "translate": "calendar_profile.abouttime.byzantine.format.with_weekday" }
+  }
+}

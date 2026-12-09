@@ -1,0 +1,27 @@
+{
+  "schema": "abouttime:calendar/v1",
+  "display_name": { "translate": "calendar_profile.abouttime.four_seasons.name" },
+  "days_per_week": 7,
+  "weekdays": [
+    { "long": { "translate": "calendar_profile.abouttime.default.weekday.monday" },
+      "short": { "translate": "calendar_profile.abouttime.default.weekday.monday.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.default.weekday.tuesday" },
+      "short": { "translate": "calendar_profile.abouttime.default.weekday.tuesday.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.default.weekday.wednesday" },
+      "short": { "translate": "calendar_profile.abouttime.default.weekday.wednesday.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.default.weekday.thursday" },
+      "short": { "translate": "calendar_profile.abouttime.default.weekday.thursday.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.default.weekday.friday" },
+      "short": { "translate": "calendar_profile.abouttime.default.weekday.friday.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.default.weekday.saturday" },
+      "short": { "translate": "calendar_profile.abouttime.default.weekday.saturday.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.default.weekday.sunday" },
+      "short": { "translate": "calendar_profile.abouttime.default.weekday.sunday.short" } }
+  ],
+  "months": [
+    { "days": 28, "common_name": { "translate": "abouttime.season.spring" } },
+    { "days": 28, "common_name": { "translate": "abouttime.season.summer" } },
+    { "days": 28, "common_name": { "translate": "abouttime.season.autumn" } },
+    { "days": 28, "common_name": { "translate": "abouttime.season.winter" } }
+  ]
+}

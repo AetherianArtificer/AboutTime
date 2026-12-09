@@ -1,0 +1,43 @@
+{
+  "schema": "abouttime:calendar/v1",
+  "display_name": { "translate": "calendar_profile.abouttime.roman_republican.name" },
+  "days_per_week": 8,
+  "weekdays": [
+    { "long": { "translate": "calendar_profile.abouttime.roman_republican.weekday.a" },
+      "short": { "translate": "calendar_profile.abouttime.roman_republican.weekday.a.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.roman_republican.weekday.b" },
+      "short": { "translate": "calendar_profile.abouttime.roman_republican.weekday.b.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.roman_republican.weekday.c" },
+      "short": { "translate": "calendar_profile.abouttime.roman_republican.weekday.c.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.roman_republican.weekday.d" },
+      "short": { "translate": "calendar_profile.abouttime.roman_republican.weekday.d.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.roman_republican.weekday.e" },
+      "short": { "translate": "calendar_profile.abouttime.roman_republican.weekday.e.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.roman_republican.weekday.f" },
+      "short": { "translate": "calendar_profile.abouttime.roman_republican.weekday.f.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.roman_republican.weekday.g" },
+      "short": { "translate": "calendar_profile.abouttime.roman_republican.weekday.g.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.roman_republican.weekday.h" },
+      "short": { "translate": "calendar_profile.abouttime.roman_republican.weekday.h.short" } }
+  ],
+  "months": [
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.roman_republican.month.martius"      } },
+    { "days": 29, "common_name": { "translate": "calendar_profile.abouttime.roman_republican.month.aprilis"      } },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.roman_republican.month.maius"        } },
+    { "days": 29, "common_name": { "translate": "calendar_profile.abouttime.roman_republican.month.iunius"       } },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.roman_republican.month.quintilis"    } },
+    { "days": 29, "common_name": { "translate": "calendar_profile.abouttime.roman_republican.month.sextilis"     } },
+    { "days": 29, "common_name": { "translate": "calendar_profile.abouttime.roman_republican.month.september"    } },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.roman_republican.month.october"      } },
+    { "days": 29, "common_name": { "translate": "calendar_profile.abouttime.roman_republican.month.november"     } },
+    { "days": 29, "common_name": { "translate": "calendar_profile.abouttime.roman_republican.month.december"     } },
+    { "days": 29, "common_name": { "translate": "calendar_profile.abouttime.roman_republican.month.ianuarius"    } },
+    { "days": 28, "common_name": { "translate": "calendar_profile.abouttime.roman_republican.month.februarius"   } }
+  ],
+  "eras": [
+    { "name": { "translate": "calendar_profile.abouttime.roman_republican.era.auc" },
+      "start_year": -752,
+      "first_year_displayed_as": 1,
+      "direction": "ascending" }
+  ]
+}

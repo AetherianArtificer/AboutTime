@@ -1,0 +1,45 @@
+{
+  "schema": "abouttime:calendar/v1",
+  "display_name": { "translate": "calendar_profile.abouttime.coptic.name" },
+  "days_per_week": 7,
+  "weekdays": [
+    { "long": { "translate": "calendar_profile.abouttime.coptic.weekday.tkyriaki" },
+      "short": { "translate": "calendar_profile.abouttime.coptic.weekday.tkyriaki.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.coptic.weekday.pesnav" },
+      "short": { "translate": "calendar_profile.abouttime.coptic.weekday.pesnav.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.coptic.weekday.pshoment" },
+      "short": { "translate": "calendar_profile.abouttime.coptic.weekday.pshoment.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.coptic.weekday.peftoou" },
+      "short": { "translate": "calendar_profile.abouttime.coptic.weekday.peftoou.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.coptic.weekday.ptiou" },
+      "short": { "translate": "calendar_profile.abouttime.coptic.weekday.ptiou.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.coptic.weekday.psoou" },
+      "short": { "translate": "calendar_profile.abouttime.coptic.weekday.psoou.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.coptic.weekday.psabbaton" },
+      "short": { "translate": "calendar_profile.abouttime.coptic.weekday.psabbaton.short" } }
+  ],
+  "months": [
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.coptic.month.thout"     } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.coptic.month.paopi"     } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.coptic.month.hathor"    } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.coptic.month.koiak"     } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.coptic.month.tobi"      } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.coptic.month.meshir"    } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.coptic.month.paremhat"  } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.coptic.month.parmouti"  } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.coptic.month.pashons"   } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.coptic.month.paoni"     } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.coptic.month.epip"      } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.coptic.month.mesori"    } },
+    { "days":  5, "common_name": { "translate": "calendar_profile.abouttime.coptic.month.pi_kogi_enavot" } }
+  ],
+  "eras": [
+    { "name": { "translate": "calendar_profile.abouttime.coptic.era.am" },
+      "start_year": 284,
+      "first_year_displayed_as": 1,
+      "direction": "ascending" }
+  ],
+  "leap_rules": [
+    { "when": { "year_mod": 4, "equals": 3 }, "add_day_to_month": 13 }
+  ]
+}

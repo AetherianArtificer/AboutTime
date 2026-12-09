@@ -52,7 +52,7 @@ public final class CalendarCommands {
                         .then(Commands.argument("year", IntegerArgumentType.integer())
                                 .executes(c -> setYear(c.getSource(), IntegerArgumentType.getInteger(c, "year")))))
                 .then(Commands.literal("set-profile").requires(s -> s.hasPermission(2))
-                        .then(Commands.argument("id", StringArgumentType.string()).suggests(PROFILE_SUGGESTIONS)
+                        .then(Commands.argument("id", StringArgumentType.greedyString()).suggests(PROFILE_SUGGESTIONS)
                                 .executes(c -> setProfile(c.getSource(), StringArgumentType.getString(c, "id")))))
                 .then(Commands.literal("set-day").requires(s -> s.hasPermission(2))
                         .then(Commands.argument("worldDay", IntegerArgumentType.integer())
@@ -125,7 +125,11 @@ public final class CalendarCommands {
         return 1;
     }
 
-    private static int setProfile(CommandSourceStack source, String idString) {
+    private static int setProfile(CommandSourceStack source, String rawId) {
+        String idString = rawId == null ? "" : rawId.trim();
+        if (idString.length() >= 2 && idString.startsWith("\"") && idString.endsWith("\"")) {
+            idString = idString.substring(1, idString.length() - 1).trim();
+        }
         MinecraftServer server = source.getServer();
         if (idString.equalsIgnoreCase("auto")) {
             AboutTimeCalendar.setProfileOverride(server, null);

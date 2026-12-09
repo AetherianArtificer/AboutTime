@@ -3,8 +3,8 @@ package com.aetherianartificer.abouttime;
 import com.aetherianartificer.abouttime.calendar.AboutTimeCalendar;
 import com.aetherianartificer.abouttime.calendar.CalendarDate;
 import com.aetherianartificer.abouttime.calendar.CalendarProfile;
-import com.aetherianartificer.abouttime.calendar.CalendarStampServer;
-import com.aetherianartificer.abouttime.calendar.CalendarStampSyncPayload;
+import com.aetherianartificer.abouttime.calendar.CalendarStickerServer;
+import com.aetherianartificer.abouttime.calendar.CalendarStickerSyncPayload;
 import com.aetherianartificer.abouttime.calendar.CalendarSyncPayload;
 import com.aetherianartificer.abouttime.calendar.ComponentSync;
 import com.aetherianartificer.abouttime.calendar.Era;
@@ -91,7 +91,7 @@ public final class CalendarSyncService {
         MinecraftServer server = player.getServer();
         CalendarSyncPayload cal = buildCalendarSync(server);
         if (cal != null) send(player, cal);
-        send(player, CalendarStampServer.snapshotFor(server, player));
+        send(player, CalendarStickerServer.snapshotFor(server, player));
         send(player, new CalendarMarkersSyncPayload(CalendarMarkers.forCurrentYear(server)));
     }
 
@@ -102,10 +102,10 @@ public final class CalendarSyncService {
         for (ServerPlayer sp : server.getPlayerList().getPlayers()) send(sp, payload);
     }
 
-    public static void broadcastStamps(MinecraftServer server) {
+    public static void broadcastStickers(MinecraftServer server) {
         if (server == null) return;
         for (ServerPlayer sp : server.getPlayerList().getPlayers()) {
-            send(sp, CalendarStampServer.snapshotFor(server, sp));
+            send(sp, CalendarStickerServer.snapshotFor(server, sp));
         }
     }
 

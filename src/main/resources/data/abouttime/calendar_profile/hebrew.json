@@ -1,0 +1,54 @@
+{
+  "schema": "abouttime:calendar/v1",
+  "display_name": { "translate": "calendar_profile.abouttime.hebrew.name" },
+  "days_per_week": 7,
+  "weekdays": [
+    { "long":  { "translate": "calendar_profile.abouttime.hebrew.weekday.rishon" },
+      "short": { "translate": "calendar_profile.abouttime.hebrew.weekday.rishon.short" } },
+    { "long":  { "translate": "calendar_profile.abouttime.hebrew.weekday.sheni" },
+      "short": { "translate": "calendar_profile.abouttime.hebrew.weekday.sheni.short" } },
+    { "long":  { "translate": "calendar_profile.abouttime.hebrew.weekday.shlishi" },
+      "short": { "translate": "calendar_profile.abouttime.hebrew.weekday.shlishi.short" } },
+    { "long":  { "translate": "calendar_profile.abouttime.hebrew.weekday.revii" },
+      "short": { "translate": "calendar_profile.abouttime.hebrew.weekday.revii.short" } },
+    { "long":  { "translate": "calendar_profile.abouttime.hebrew.weekday.chamishi" },
+      "short": { "translate": "calendar_profile.abouttime.hebrew.weekday.chamishi.short" } },
+    { "long":  { "translate": "calendar_profile.abouttime.hebrew.weekday.shishi" },
+      "short": { "translate": "calendar_profile.abouttime.hebrew.weekday.shishi.short" } },
+    { "long":  { "translate": "calendar_profile.abouttime.hebrew.weekday.shabbat" },
+      "short": { "translate": "calendar_profile.abouttime.hebrew.weekday.shabbat.short" } }
+  ],
+  "months": [
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.hebrew.month.tishrei"  } },
+    { "days": 29, "common_name": { "translate": "calendar_profile.abouttime.hebrew.month.cheshvan" } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.hebrew.month.kislev"   } },
+    { "days": 29, "common_name": { "translate": "calendar_profile.abouttime.hebrew.month.tevet"    } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.hebrew.month.shevat"   } },
+    { "days": 29, "common_name": { "translate": "calendar_profile.abouttime.hebrew.month.adar"     } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.hebrew.month.nisan"    } },
+    { "days": 29, "common_name": { "translate": "calendar_profile.abouttime.hebrew.month.iyar"     } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.hebrew.month.sivan"    } },
+    { "days": 29, "common_name": { "translate": "calendar_profile.abouttime.hebrew.month.tammuz"   } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.hebrew.month.av"       } },
+    { "days": 29, "common_name": { "translate": "calendar_profile.abouttime.hebrew.month.elul"     } }
+  ],
+  "eras": [
+    { "name": { "translate": "calendar_profile.abouttime.hebrew.era.am" },
+      "start_year": -3760,
+      "first_year_displayed_as": 1,
+      "direction": "ascending" }
+  ],
+  "leap_rules": [
+    { "when": { "year_mod": 19, "in": [3, 6, 8, 11, 14, 17, 0] },
+      "insert_month_after": 5,
+      "month": {
+        "days": 30,
+        "common_name": { "translate": "calendar_profile.abouttime.hebrew.month.adar_aleph" }
+      }
+    },
+    { "when": { "year_mod": 19, "in": [3, 6, 8, 11, 14, 17, 0] },
+      "rename_month": 6,
+      "name": { "translate": "calendar_profile.abouttime.hebrew.month.adar_bet" }
+    }
+  ]
+}

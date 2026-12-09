@@ -2,10 +2,10 @@ package com.aetherianartificer.abouttime;
 
 //? if forge {
 /*import com.aetherianartificer.abouttime.calendar.CalendarClientStore;
-import com.aetherianartificer.abouttime.calendar.CalendarStampActionC2SPayload;
-import com.aetherianartificer.abouttime.calendar.CalendarStampClientStore;
-import com.aetherianartificer.abouttime.calendar.CalendarStampServer;
-import com.aetherianartificer.abouttime.calendar.CalendarStampSyncPayload;
+import com.aetherianartificer.abouttime.calendar.CalendarStickerActionC2SPayload;
+import com.aetherianartificer.abouttime.calendar.CalendarStickerClientStore;
+import com.aetherianartificer.abouttime.calendar.CalendarStickerServer;
+import com.aetherianartificer.abouttime.calendar.CalendarStickerSyncPayload;
 import com.aetherianartificer.abouttime.calendar.CalendarSyncPayload;
 import com.aetherianartificer.abouttime.events.CalendarMarkersClientStore;
 import com.aetherianartificer.abouttime.events.CalendarMarkersSyncPayload;
@@ -40,11 +40,11 @@ public final class AboutTimeNetwork {
                     ctx.setPacketHandled(true);
                 }, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
 
-        CHANNEL.registerMessage(nextId++, CalendarStampSyncPayload.class,
-                CalendarStampSyncPayload::write, CalendarStampSyncPayload::read,
+        CHANNEL.registerMessage(nextId++, CalendarStickerSyncPayload.class,
+                CalendarStickerSyncPayload::write, CalendarStickerSyncPayload::read,
                 (msg, ctxSup) -> {
                     var ctx = ctxSup.get();
-                    ctx.enqueueWork(() -> CalendarStampClientStore.setFrom(msg));
+                    ctx.enqueueWork(() -> CalendarStickerClientStore.setFrom(msg));
                     ctx.setPacketHandled(true);
                 }, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
 
@@ -56,14 +56,14 @@ public final class AboutTimeNetwork {
                     ctx.setPacketHandled(true);
                 }, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
 
-        CHANNEL.registerMessage(nextId++, CalendarStampActionC2SPayload.class,
-                CalendarStampActionC2SPayload::write, CalendarStampActionC2SPayload::read,
+        CHANNEL.registerMessage(nextId++, CalendarStickerActionC2SPayload.class,
+                CalendarStickerActionC2SPayload::write, CalendarStickerActionC2SPayload::read,
                 (msg, ctxSup) -> {
                     var ctx = ctxSup.get();
                     ctx.enqueueWork(() -> {
                         ServerPlayer sp = ctx.getSender();
-                        if (sp != null && CalendarStampServer.apply(sp, msg)) {
-                            AboutTime.broadcastStampsSync(sp.getServer());
+                        if (sp != null && CalendarStickerServer.apply(sp, msg)) {
+                            AboutTime.broadcastStickersSync(sp.getServer());
                         }
                     });
                     ctx.setPacketHandled(true);

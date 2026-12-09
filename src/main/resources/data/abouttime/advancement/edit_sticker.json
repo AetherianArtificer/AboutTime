@@ -1,0 +1,17 @@
+{
+  "parent": "abouttime:place_sticker",
+  "display": {
+    "icon": { "id": "minecraft:feather" },
+    "title": { "translate": "advancement.abouttime.edit_sticker.title" },
+    "description": { "translate": "advancement.abouttime.edit_sticker.description" },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

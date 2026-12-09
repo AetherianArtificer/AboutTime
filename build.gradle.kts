@@ -57,6 +57,11 @@ repositories {
         url = uri("https://www.cursemaven.com")
         content { includeGroup("curse.maven") }
     }
+    maven {
+        name = "BlameJared"
+        url = uri("https://maven.blamejared.com/")
+        content { includeGroup("mezz.jei") }
+    }
     mavenCentral()
     // Local jars (Switchboard) resolved by name so jarJar can embed them.
     flatDir { dirs(rootProject.file("libs")) }
@@ -69,6 +74,8 @@ val switchboardVersion = providers.gradleProperty("switchboard_version").get()
 dependencies {
     // Jade plugin API (runtime optional; plugin class is only loaded by Jade's scan).
     compileOnly("curse.maven:jade-324717:8591319")
+    // JEI plugin API (runtime optional; plugin class is only loaded by JEI's scan).
+    compileOnly("mezz.jei:jei-1.21.1-neoforge-api:19.21.2.313")
     compileOnly("com.aetherianartificer:switchboard-api:$switchboardVersion+1.21.1-v1")
     implementation(jarJar("com.aetherianartificer:switchboard:$switchboardVersion+1.21.1")!!)
 

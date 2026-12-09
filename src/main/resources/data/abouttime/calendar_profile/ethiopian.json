@@ -1,0 +1,45 @@
+{
+  "schema": "abouttime:calendar/v1",
+  "display_name": { "translate": "calendar_profile.abouttime.ethiopian.name" },
+  "days_per_week": 7,
+  "weekdays": [
+    { "long": { "translate": "calendar_profile.abouttime.ethiopian.weekday.ehud" },
+      "short": { "translate": "calendar_profile.abouttime.ethiopian.weekday.ehud.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.ethiopian.weekday.sanyo" },
+      "short": { "translate": "calendar_profile.abouttime.ethiopian.weekday.sanyo.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.ethiopian.weekday.maksanyo" },
+      "short": { "translate": "calendar_profile.abouttime.ethiopian.weekday.maksanyo.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.ethiopian.weekday.erob" },
+      "short": { "translate": "calendar_profile.abouttime.ethiopian.weekday.erob.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.ethiopian.weekday.hamus" },
+      "short": { "translate": "calendar_profile.abouttime.ethiopian.weekday.hamus.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.ethiopian.weekday.arb" },
+      "short": { "translate": "calendar_profile.abouttime.ethiopian.weekday.arb.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.ethiopian.weekday.kidame" },
+      "short": { "translate": "calendar_profile.abouttime.ethiopian.weekday.kidame.short" } }
+  ],
+  "months": [
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.ethiopian.month.meskerem" } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.ethiopian.month.tikimt"   } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.ethiopian.month.hidar"    } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.ethiopian.month.tahsas"   } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.ethiopian.month.tir"      } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.ethiopian.month.yakatit"  } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.ethiopian.month.maggabit" } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.ethiopian.month.miyazya"  } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.ethiopian.month.ginbot"   } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.ethiopian.month.sene"     } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.ethiopian.month.hamle"    } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.ethiopian.month.nehasse"  } },
+    { "days":  5, "common_name": { "translate": "calendar_profile.abouttime.ethiopian.month.pagume"   } }
+  ],
+  "eras": [
+    { "name": { "translate": "calendar_profile.abouttime.ethiopian.era.ee" },
+      "start_year": 7,
+      "first_year_displayed_as": 1,
+      "direction": "ascending" }
+  ],
+  "leap_rules": [
+    { "when": { "year_mod": 4, "equals": 3 }, "add_day_to_month": 13 }
+  ]
+}

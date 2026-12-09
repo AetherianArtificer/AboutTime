@@ -1,0 +1,48 @@
+{
+  "schema": "abouttime:calendar/v1",
+  "display_name": { "translate": "calendar_profile.abouttime.buddhist.name" },
+  "days_per_week": 7,
+  "weekdays": [
+    { "long": { "translate": "calendar_profile.abouttime.default.weekday.sunday" },
+      "short": { "translate": "calendar_profile.abouttime.default.weekday.sunday.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.default.weekday.monday" },
+      "short": { "translate": "calendar_profile.abouttime.default.weekday.monday.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.default.weekday.tuesday" },
+      "short": { "translate": "calendar_profile.abouttime.default.weekday.tuesday.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.default.weekday.wednesday" },
+      "short": { "translate": "calendar_profile.abouttime.default.weekday.wednesday.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.default.weekday.thursday" },
+      "short": { "translate": "calendar_profile.abouttime.default.weekday.thursday.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.default.weekday.friday" },
+      "short": { "translate": "calendar_profile.abouttime.default.weekday.friday.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.default.weekday.saturday" },
+      "short": { "translate": "calendar_profile.abouttime.default.weekday.saturday.short" } }
+  ],
+  "months": [
+    { "days": 29, "common_name": { "translate": "calendar_profile.abouttime.buddhist.month.citta" } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.buddhist.month.vesakha" } },
+    { "days": 29, "common_name": { "translate": "calendar_profile.abouttime.buddhist.month.jettha" } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.buddhist.month.asalha" } },
+    { "days": 29, "common_name": { "translate": "calendar_profile.abouttime.buddhist.month.savana" } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.buddhist.month.potthapada" } },
+    { "days": 29, "common_name": { "translate": "calendar_profile.abouttime.buddhist.month.assayuja" } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.buddhist.month.kattika" } },
+    { "days": 29, "common_name": { "translate": "calendar_profile.abouttime.buddhist.month.maggasira" } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.buddhist.month.phussa" } },
+    { "days": 29, "common_name": { "translate": "calendar_profile.abouttime.buddhist.month.magha" } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.buddhist.month.phagguna" } }
+  ],
+  "eras": [
+    { "name": { "translate": "calendar_profile.abouttime.buddhist.era.be" },
+      "start_year": -543, "first_year_displayed_as": 1, "direction": "ascending" }
+  ],
+  "leap_rules": [
+    { "when": { "year_mod": 19, "in": [3, 6, 8, 11, 14, 17, 0] },
+      "insert_month_after": 4,
+      "month": {
+        "days": 30,
+        "common_name": { "translate": "calendar_profile.abouttime.buddhist.month.dutiya_asalha" }
+      }
+    }
+  ]
+}

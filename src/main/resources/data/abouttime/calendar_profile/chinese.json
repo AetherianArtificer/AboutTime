@@ -1,0 +1,44 @@
+{
+  "schema": "abouttime:calendar/v1",
+  "display_name": { "translate": "calendar_profile.abouttime.chinese.name" },
+  "days_per_week": 7,
+  "weekdays": [
+    { "long": { "translate": "calendar_profile.abouttime.chinese.weekday.1" },
+      "short": { "translate": "calendar_profile.abouttime.chinese.weekday.1.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.chinese.weekday.2" },
+      "short": { "translate": "calendar_profile.abouttime.chinese.weekday.2.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.chinese.weekday.3" },
+      "short": { "translate": "calendar_profile.abouttime.chinese.weekday.3.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.chinese.weekday.4" },
+      "short": { "translate": "calendar_profile.abouttime.chinese.weekday.4.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.chinese.weekday.5" },
+      "short": { "translate": "calendar_profile.abouttime.chinese.weekday.5.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.chinese.weekday.6" },
+      "short": { "translate": "calendar_profile.abouttime.chinese.weekday.6.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.chinese.weekday.7" },
+      "short": { "translate": "calendar_profile.abouttime.chinese.weekday.7.short" } }
+  ],
+  "months": [
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.chinese.month.1" } },
+    { "days": 29, "common_name": { "translate": "calendar_profile.abouttime.chinese.month.2" } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.chinese.month.3" } },
+    { "days": 29, "common_name": { "translate": "calendar_profile.abouttime.chinese.month.4" } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.chinese.month.5" } },
+    { "days": 29, "common_name": { "translate": "calendar_profile.abouttime.chinese.month.6" } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.chinese.month.7" } },
+    { "days": 29, "common_name": { "translate": "calendar_profile.abouttime.chinese.month.8" } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.chinese.month.9" } },
+    { "days": 29, "common_name": { "translate": "calendar_profile.abouttime.chinese.month.10" } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.chinese.month.11" } },
+    { "days": 29, "common_name": { "translate": "calendar_profile.abouttime.chinese.month.12" } }
+  ],
+  "leap_rules": [
+    { "when": { "year_mod": 19, "in": [3, 6, 8, 11, 14, 17, 0] },
+      "insert_month_after": 6,
+      "month": {
+        "days": 30,
+        "common_name": { "translate": "calendar_profile.abouttime.chinese.month.leap" }
+      }
+    }
+  ]
+}

@@ -1,8 +1,10 @@
 package com.aetherianartificer.abouttime.calendar;
 
+import com.aetherianartificer.abouttime.AboutTimeConfig;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.Nullable;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -161,4 +163,22 @@ public final class CalendarClientStore {
     public static Snapshot get() { return current; }
 
     public static void clear() { current = null; }
+
+    /**
+     * Classic Minecraft-style holiday Easter egg: active on Dec 24-26 either by real-world date
+     * or by the active in-game 12-month calendar date, unless disabled in client config.
+     */
+    public static boolean isFestiveHoliday() {
+        if (!AboutTimeConfig.isFestiveEasterEgg()) return false;
+        LocalDate real = LocalDate.now();
+        if (real.getMonthValue() == 12 && real.getDayOfMonth() >= 24 && real.getDayOfMonth() <= 26) {
+            return true;
+        }
+        Snapshot snap = current;
+        return snap != null
+                && snap.months().size() == 12
+                && snap.monthIndex() == 12
+                && snap.dayOfMonth() >= 24
+                && snap.dayOfMonth() <= 26;
+    }
 }

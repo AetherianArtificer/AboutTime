@@ -8,10 +8,10 @@ public enum Season {
 
     public String translationKey() {
         return switch (this) {
-            case SPRING -> "abouttime.calendar.season.spring";
-            case SUMMER -> "abouttime.calendar.season.summer";
-            case AUTUMN -> "abouttime.calendar.season.autumn";
-            case WINTER -> "abouttime.calendar.season.winter";
+            case SPRING -> "abouttime.season.spring";
+            case SUMMER -> "abouttime.season.summer";
+            case AUTUMN -> "abouttime.season.autumn";
+            case WINTER -> "abouttime.season.winter";
         };
     }
 }

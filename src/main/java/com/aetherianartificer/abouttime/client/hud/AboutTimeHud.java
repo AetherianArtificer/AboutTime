@@ -6,7 +6,6 @@ import com.aetherianartificer.abouttime.calendar.CalendarDateFormatter;
 import com.aetherianartificer.abouttime.compat.ModCompat;
 import com.aetherianartificer.abouttime.events.CalendarMarker;
 import com.aetherianartificer.abouttime.events.CalendarMarkersClientStore;
-import com.aetherianartificer.abouttime.time.DayLengthProviders;
 import com.aetherianartificer.abouttime.time.DayPhase;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -47,11 +46,8 @@ public final class AboutTimeHud {
 
         Level level = mc.level;
         Font font = mc.font;
-        long raw = level.getDayTime();
-        DayLengthProviders.DayLength len = DayLengthProviders.current(level);
-        long tod = Math.floorMod(raw, Math.max(1L, len.ticksPerDay()));
-        long vanillaTod = (tod * 24000L) / Math.max(1L, len.ticksPerDay());
-        String clock = DayPhase.formatClock(vanillaTod, AboutTimeConfig.isHud24HourClock());
+        long tod = Math.floorMod(level.getDayTime(), 24000L);
+        String clock = DayPhase.formatClock(tod, AboutTimeConfig.isHud24HourClock());
 
         List<Line> lines = new ArrayList<>();
         CalendarDateFormatter.Style style = (mode == AboutTimeConfig.HudMode.FULL && snap.hasWeekdays())

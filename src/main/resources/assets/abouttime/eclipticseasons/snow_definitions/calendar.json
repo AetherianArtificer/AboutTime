@@ -3,6 +3,6 @@
     "abouttime:calendar"
   ],
   "flag": 1000,
-  "mid": "townstead:snow/calendar",
+  "mid": "abouttime:snow/calendar",
   "snow_passable": true
 }

@@ -1,10 +1,21 @@
 package com.aetherianartificer.abouttime.block;
 
+import com.aetherianartificer.abouttime.AboutTimeRegistry;
 import com.aetherianartificer.abouttime.advancement.AboutTimeAdvancements;
+import com.aetherianartificer.abouttime.calendar.AboutTimeCalendar;
+import com.aetherianartificer.abouttime.calendar.CalendarDate;
+import com.aetherianartificer.abouttime.compat.mess.BitOfAMessBridge;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -19,7 +30,10 @@ import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.AttachFace;
@@ -29,11 +43,20 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
+import java.util.Optional;
+//? if >=1.21 {
+import net.minecraft.world.ItemInteractionResult;
+//?}
 
 public class CalendarBlock extends Block implements SimpleWaterloggedBlock, EntityBlock {
     public static final EnumProperty<AttachFace> ATTACH_FACE = BlockStateProperties.ATTACH_FACE;
@@ -78,6 +101,14 @@ public class CalendarBlock extends Block implements SimpleWaterloggedBlock, Enti
     @Override
     public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
         return Shapes.empty();
+    }
+
+    @Override
+    public SoundType getSoundType(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity) {
+        if (level.getBlockEntity(pos) instanceof CalendarBlockEntity cbe) {
+            return CalendarFrames.soundType(cbe.frameBlock());
+        }
+        return super.getSoundType(state, level, pos, entity);
     }
 
     @Nullable
@@ -138,41 +169,157 @@ public class CalendarBlock extends Block implements SimpleWaterloggedBlock, Enti
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
 
+    @Override
+    public boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    @Override
+    public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        return monthSignal(level.getServer());
+    }
+
+    static int monthSignal(@Nullable MinecraftServer server) {
+        if (server == null) return 0;
+        CalendarDate today = AboutTimeCalendar.today(server);
+        if (today == CalendarDate.UNKNOWN) return 0;
+        return Math.max(1, Math.min(15, today.monthIndex()));
+    }
+
+    @Override
+    public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
+        List<ItemStack> drops = super.getDrops(state, builder);
+        BlockEntity be = builder.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
+        if (be instanceof CalendarBlockEntity cbe && !cbe.style().isDefault()) {
+            for (ItemStack drop : drops) {
+                if (drop.is(AboutTimeRegistry.CALENDAR_ITEM.get())) {
+                    CalendarFrames.withStyle(drop, cbe.style());
+                }
+            }
+        }
+        return drops;
+    }
+
+    //? if >=1.21 {
+    @Override
+    public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player) {
+        if (level.getBlockEntity(pos) instanceof CalendarBlockEntity cbe) {
+            return CalendarFrames.makeCalendarStack(cbe.style());
+        }
+        return super.getCloneItemStack(state, target, level, pos, player);
+    }
+    //?} else {
+    /*@Override
+    public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos, Player player) {
+        if (level.getBlockEntity(pos) instanceof CalendarBlockEntity cbe) {
+            return CalendarFrames.makeCalendarStack(cbe.style());
+        }
+        return super.getCloneItemStack(state, target, level, pos, player);
+    }
+    *///?}
+
     @Nullable
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new CalendarBlockEntity(pos, state);
     }
 
+    @Nullable
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state,
+                                                                  BlockEntityType<T> type) {
+        if (level.isClientSide() || type != AboutTimeRegistry.CALENDAR_BE.get()) return null;
+        return (lvl, pos, st, be) -> CalendarBlockEntity.serverTick(lvl, pos, st, (CalendarBlockEntity) be);
+    }
+
     @Override
     public void setPlacedBy(Level level, BlockPos pos, BlockState state,
                             @Nullable LivingEntity placer, ItemStack stack) {
         super.setPlacedBy(level, pos, state, placer, stack);
+        if (level.getBlockEntity(pos) instanceof CalendarBlockEntity cbe) {
+            cbe.setStyle(CalendarFrames.getStyle(stack));
+        }
         if (!level.isClientSide() && placer instanceof ServerPlayer sp) {
             AboutTimeAdvancements.onCalendarPlaced(sp, state);
         }
     }
 
-    //? if >=1.21 {
-    @Override
-    public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
-                                            Player player, BlockHitResult hit) {
+    private boolean tryWipeDust(Level level, BlockPos pos, Player player, ItemStack held) {
+        if (held.isEmpty() || !BitOfAMessBridge.isCleaningTool(held)) return false;
+        if (!(level.getBlockEntity(pos) instanceof CalendarBlockEntity cbe)) return false;
+        if (cbe.dust() <= 0.02f) return false;
+
+        if (!level.isClientSide() && level instanceof ServerLevel sl) {
+            float cleared = cbe.dust();
+            cbe.setDust(0f);
+            BitOfAMessBridge.puffCalendarDust(sl, pos, cleared);
+            level.playSound(null, pos, SoundEvents.WOOL_HIT, SoundSource.BLOCKS, 0.65F, 1.25F);
+            player.displayClientMessage(Component.translatable("abouttime.calendar.dusted_clean"), true);
+        }
+        return true;
+    }
+
+    private boolean tryCustomizeInWorld(Level level, BlockPos pos, Player player, ItemStack held) {
+        if (!player.isShiftKeyDown() || held.isEmpty()) return false;
+        if (!(level.getBlockEntity(pos) instanceof CalendarBlockEntity cbe)) return false;
+
+        Optional<CalendarFrames.StyleChange> result = CalendarFrames.applyMaterial(cbe.style(), held, true);
+        if (result.isEmpty()) return false;
+
+        if (!level.isClientSide()) {
+            CalendarFrames.StyleChange change = result.get();
+            cbe.setStyle(change.style());
+            level.playSound(null, pos, change.sound(), SoundSource.BLOCKS, 0.85F, 1.0F);
+            if (change.consumeItem() && !player.getAbilities().instabuild) {
+                held.shrink(1);
+            }
+            player.displayClientMessage(change.feedback(), true);
+        }
+        return true;
+    }
+
+    private void openScreen(Level level, BlockPos pos, Player player) {
         if (level.isClientSide()) {
-            com.aetherianartificer.abouttime.client.gui.calendar.CalendarScreenOpener.open();
+            CalendarStyle style = (level.getBlockEntity(pos) instanceof CalendarBlockEntity cbe)
+                    ? cbe.style()
+                    : CalendarStyle.DEFAULT;
+            com.aetherianartificer.abouttime.client.gui.calendar.CalendarScreenOpener.open(style);
         } else if (player instanceof ServerPlayer sp) {
             AboutTimeAdvancements.onCalendarOpened(sp);
         }
+    }
+
+    //? if >=1.21 {
+    @Override
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+                                              Player player, InteractionHand hand, BlockHitResult hit) {
+        if (tryWipeDust(level, pos, player, stack)) {
+            return ItemInteractionResult.sidedSuccess(level.isClientSide());
+        }
+        if (tryCustomizeInWorld(level, pos, player, stack)) {
+            return ItemInteractionResult.sidedSuccess(level.isClientSide());
+        }
+        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+    }
+
+    @Override
+    public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
+                                            Player player, BlockHitResult hit) {
+        openScreen(level, pos, player);
         return InteractionResult.SUCCESS;
     }
     //?} else {
     /*@Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
-                                 net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
-        if (level.isClientSide()) {
-            com.aetherianartificer.abouttime.client.gui.calendar.CalendarScreenOpener.open();
-        } else if (player instanceof ServerPlayer sp) {
-            AboutTimeAdvancements.onCalendarOpened(sp);
+                                 InteractionHand hand, BlockHitResult hit) {
+        ItemStack held = player.getItemInHand(hand);
+        if (tryWipeDust(level, pos, player, held)) {
+            return InteractionResult.sidedSuccess(level.isClientSide());
         }
+        if (tryCustomizeInWorld(level, pos, player, held)) {
+            return InteractionResult.sidedSuccess(level.isClientSide());
+        }
+        openScreen(level, pos, player);
         return InteractionResult.SUCCESS;
     }
     *///?}

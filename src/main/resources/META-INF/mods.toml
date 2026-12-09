@@ -2,9 +2,6 @@ modLoader = "javafml"
 loaderVersion = "[47,)"
 license = "GPL-3.0"
 
-[[mixins]]
-config = "abouttime.mixins.json"
-
 [[mods]]
 modId = "abouttime"
 version = "${version}"
@@ -12,9 +9,10 @@ displayName = "About Time"
 authors = "AetherianArtificer"
 description = '''A standalone calendar, seasons, holidays, and world-time mod for Minecraft.'''
 logoFile = "abouttime-title.png"
+displayURL = "https://townstead.aetherianartificer.com/calendars/"
 
 [modproperties.abouttime]
-catalogueImageIcon = "abouttime-logo.png"
+catalogueImageIcon = "abouttime-icon.png"
 
 [[dependencies.abouttime]]
 modId = "forge"

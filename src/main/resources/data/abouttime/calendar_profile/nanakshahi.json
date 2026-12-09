@@ -1,0 +1,44 @@
+{
+  "schema": "abouttime:calendar/v1",
+  "display_name": { "translate": "calendar_profile.abouttime.nanakshahi.name" },
+  "days_per_week": 7,
+  "weekdays": [
+    { "long": { "translate": "calendar_profile.abouttime.nanakshahi.weekday.somvar" },
+      "short": { "translate": "calendar_profile.abouttime.nanakshahi.weekday.somvar.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.nanakshahi.weekday.mangalvar" },
+      "short": { "translate": "calendar_profile.abouttime.nanakshahi.weekday.mangalvar.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.nanakshahi.weekday.budhvar" },
+      "short": { "translate": "calendar_profile.abouttime.nanakshahi.weekday.budhvar.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.nanakshahi.weekday.veervar" },
+      "short": { "translate": "calendar_profile.abouttime.nanakshahi.weekday.veervar.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.nanakshahi.weekday.shukarvar" },
+      "short": { "translate": "calendar_profile.abouttime.nanakshahi.weekday.shukarvar.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.nanakshahi.weekday.shanivar" },
+      "short": { "translate": "calendar_profile.abouttime.nanakshahi.weekday.shanivar.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.nanakshahi.weekday.etvar" },
+      "short": { "translate": "calendar_profile.abouttime.nanakshahi.weekday.etvar.short" } }
+  ],
+  "months": [
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.nanakshahi.month.chet" } },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.nanakshahi.month.vaisakh" } },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.nanakshahi.month.jeth" } },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.nanakshahi.month.harh" } },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.nanakshahi.month.sawan" } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.nanakshahi.month.bhadon" } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.nanakshahi.month.assu" } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.nanakshahi.month.katak" } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.nanakshahi.month.maghar" } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.nanakshahi.month.poh" } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.nanakshahi.month.magh" } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.nanakshahi.month.phagun" } }
+  ],
+  "eras": [
+    { "name": { "translate": "calendar_profile.abouttime.nanakshahi.era.ns" },
+      "start_year": 1469, "first_year_displayed_as": 1, "direction": "ascending" }
+  ],
+  "leap_rules": [
+    { "when": { "year_mod": 4,   "equals": 0 }, "add_day_to_month":      12 },
+    { "when": { "year_mod": 100, "equals": 0 }, "subtract_day_from_month": 12 },
+    { "when": { "year_mod": 400, "equals": 0 }, "add_day_to_month":      12 }
+  ]
+}

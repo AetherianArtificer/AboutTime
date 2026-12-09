@@ -1,0 +1,17 @@
+{
+  "parent": "abouttime:craft_calendar",
+  "display": {
+    "icon": { "id": "abouttime:date_detector" },
+    "title": { "translate": "advancement.abouttime.date_detector.title" },
+    "description": { "translate": "advancement.abouttime.date_detector.description" },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

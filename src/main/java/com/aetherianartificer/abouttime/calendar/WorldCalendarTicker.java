@@ -9,6 +9,8 @@ import com.aetherianartificer.abouttime.switchboard.AboutTimeSettings;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 
+import java.time.LocalDate;
+import java.util.List;
 import java.util.Random;
 
 public final class WorldCalendarTicker {
@@ -16,9 +18,7 @@ public final class WorldCalendarTicker {
     private static final long REBASE_THRESHOLD_TICKS = TICKS_PER_DAY * 7L;
     private static final int DATE_CHECK_TICKS = 40;
     private static CalendarDate lastSentDate;
-    /** The world was created this session, so its start date may still be re-rolled on its first day. */
     private static boolean freshWorld;
-    /** Set by a Switchboard change (any thread), handled on the next server tick. */
     private static volatile boolean startDateChanged;
     private static volatile boolean calendarChanged;
 
@@ -31,45 +31,19 @@ public final class WorldCalendarTicker {
         calendarChanged = false;
     }
 
-    /**
-     * The start-date settings changed (typically in the setup wizard, which opens after the first tick has
-     * already rolled the date). A world created this session that has not yet played a full day is re-rolled.
-     */
     public static void onStartDateSettingsChanged() {
         startDateChanged = true;
     }
 
-    /** Settings that change the shown date, season or profile changed: resync clients next tick. */
     public static void onCalendarSettingsChanged() {
         calendarChanged = true;
     }
 
     private static long initializeCalendar(MinecraftServer server, ServerLevel overworld,
                                            WorldCalendarSavedData data, long current) {
-        CalendarProfile profile = AboutTimeCalendar.activeProfile(server);
-        int dpy = (profile != null && profile.daysPerYear() > 0) ? profile.daysPerYear() : 360;
-
         freshWorld = current < TICKS_PER_DAY && !CalendarCompat.isSeasonalModLoaded();
-        boolean wantsRandom = AboutTimeSettings.randomizeStart() && freshWorld;
-
-        if (wantsRandom) {
-            int min = AboutTimeSettings.startYearMin();
-            int max = AboutTimeSettings.startYearMax();
-            if (max < min) max = min;
-
-            Random rng = new Random();
-            int year = (max == min) ? min : min + rng.nextInt(max - min + 1);
-            int dayOfYear = rng.nextInt(dpy);
-
-            long timeOfDay = Math.floorMod(current, TICKS_PER_DAY);
-            long newDayTime = (long) dayOfYear * TICKS_PER_DAY + timeOfDay;
-            overworld.setDayTime(newDayTime);
-            data.setWorldDayCounter(dayOfYear);
-            data.setEpochYearOffset(year);
-
-            AboutTime.LOGGER.info("[Calendar] Fresh world: rolled start = year {}, day-of-year {} (dpy={})",
-                    year, dayOfYear + 1, dpy);
-            return newDayTime;
+        if (freshWorld) {
+            return applyConfiguredStartDate(server, overworld, data, Math.floorMod(current, TICKS_PER_DAY));
         }
 
         long elapsedDays = Math.max(0L, current / TICKS_PER_DAY);
@@ -80,23 +54,78 @@ public final class WorldCalendarTicker {
         return current;
     }
 
-    /** Rolls a fresh world's start date again from the current settings, or puts it back on day one. */
-    private static long rerollStart(MinecraftServer server, ServerLevel overworld,
-                                    WorldCalendarSavedData data, long current) {
-        long timeOfDay = Math.floorMod(current, TICKS_PER_DAY);
-        long next;
-        if (AboutTimeSettings.randomizeStart()) {
-            next = initializeCalendar(server, overworld, data, timeOfDay);
+    private static long applyConfiguredStartDate(MinecraftServer server, ServerLevel overworld,
+                                                 WorldCalendarSavedData data, long timeOfDay) {
+        CalendarProfile profile = AboutTimeCalendar.activeProfile(server);
+        String mode = AboutTimeSettings.startDateMode();
+
+        int year;
+        int dayOfYear;
+
+        if (AboutTimeSettings.START_REAL_TODAY.equals(mode)) {
+            LocalDate now = LocalDate.now();
+            year = now.getYear();
+            dayOfYear = resolveDayOfYear(profile, year, now.getMonthValue(), now.getDayOfMonth(), now.getDayOfYear());
+        } else if (AboutTimeSettings.START_FIXED.equals(mode)) {
+            year = AboutTimeSettings.startYear();
+            dayOfYear = resolveDayOfYear(profile, year, AboutTimeSettings.startMonth(), AboutTimeSettings.startDay(), 1);
         } else {
-            overworld.setDayTime(timeOfDay);
-            data.setWorldDayCounter(0L);
-            data.setEpochYearOffset(WorldCalendarSavedData.DEFAULT_EPOCH_YEAR_OFFSET);
-            next = timeOfDay;
-            AboutTime.LOGGER.info("[Calendar] Fresh world: random start turned off, back to day one");
+            int min = AboutTimeSettings.startYearMin();
+            int max = Math.max(min, AboutTimeSettings.startYearMax());
+            Random rng = new Random();
+            year = (max == min) ? min : min + rng.nextInt(max - min + 1);
+            int dpy = daysInYear(profile, year);
+            dayOfYear = rollDayOfYearInSeason(rng, dpy, AboutTimeSettings.startSeason());
         }
-        // Rebase so the jump is not counted as days passing.
-        if (data.hasLastSample()) data.advance(next, 0L, 0);
-        return next;
+
+        long newDayTime = (long) dayOfYear * TICKS_PER_DAY + timeOfDay;
+        overworld.setDayTime(newDayTime);
+        data.setWorldDayCounter(dayOfYear);
+        data.setEpochYearOffset(year);
+        if (data.hasLastSample()) data.advance(newDayTime, 0L, 0);
+
+        AboutTime.LOGGER.info("[Calendar] Fresh world ({}): start = year {}, day-of-year {}",
+                mode, year, dayOfYear + 1);
+        return newDayTime;
+    }
+
+    private static int daysInYear(CalendarProfile profile, int year) {
+        if (profile == null) return 365;
+        int dpy = profile.daysInYear(year);
+        return dpy > 0 ? dpy : 365;
+    }
+
+    private static int resolveDayOfYear(CalendarProfile profile, int year, int month, int day, int fallbackDoy1Based) {
+        if (profile == null) {
+            return Math.max(0, fallbackDoy1Based - 1);
+        }
+        List<MonthDef> ms = profile.monthsForYear(year);
+        if (ms.isEmpty()) return 0;
+        int clampedMonth = Math.max(1, Math.min(month, ms.size()));
+        int maxDay = Math.max(1, ms.get(clampedMonth - 1).days());
+        int clampedDay = Math.max(1, Math.min(day, maxDay));
+        int acc = 0;
+        for (int i = 0; i < clampedMonth - 1; i++) acc += ms.get(i).days();
+        return acc + (clampedDay - 1);
+    }
+
+    private static int rollDayOfYearInSeason(Random rng, int dpy, String season) {
+        if (dpy <= 1) return 0;
+        if (season == null || "any".equals(season) || dpy < 4) {
+            return rng.nextInt(dpy);
+        }
+        int q = dpy / 4;
+        int start;
+        int end;
+        switch (season) {
+            case "spring" -> { start = 0; end = q; }
+            case "summer" -> { start = q; end = q * 2; }
+            case "autumn" -> { start = q * 2; end = q * 3; }
+            case "winter" -> { start = q * 3; end = dpy; }
+            default -> { start = 0; end = dpy; }
+        }
+        int span = Math.max(1, end - start);
+        return start + rng.nextInt(span);
     }
 
     public static void tick(MinecraftServer server) {
@@ -115,7 +144,7 @@ public final class WorldCalendarTicker {
         if (startDateChanged) {
             startDateChanged = false;
             if (freshWorld && overworld.getGameTime() < TICKS_PER_DAY) {
-                current = rerollStart(server, overworld, data, current);
+                current = applyConfiguredStartDate(server, overworld, data, Math.floorMod(current, TICKS_PER_DAY));
                 calendarChanged = true;
             }
         }
@@ -134,6 +163,7 @@ public final class WorldCalendarTicker {
                     AboutTime.LOGGER.info("[Calendar] Real-clock catch-up: advanced worldDayCounter by {} real day{}",
                             catchupDays, catchupDays == 1 ? "" : "s");
                     AgeableCatchup.applyBulkCatchup(server, catchupDays);
+                    com.aetherianartificer.abouttime.compat.mess.BitOfAMessBridge.onOfflineCatchup(server, catchupDays);
                     AboutTime.broadcastCalendarSync(server);
                     AboutTime.broadcastMarkersSync(server);
                     AboutTimeEvents.onDayRollover(server, catchupDays, CalendarRolloverEvent.Cause.REAL_CLOCK_CATCHUP);

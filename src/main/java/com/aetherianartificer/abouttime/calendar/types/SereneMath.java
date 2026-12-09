@@ -44,8 +44,16 @@ public class SereneMath implements CalendarType {
 
         int year = (int) Math.floorDiv(abs, (long) daysPerCycle) + epochYearOffset;
         int dayOfYear0 = (int) Math.floorMod(abs, (long) daysPerCycle);
-        int monthIndex0 = dayOfYear0 / subDays;
-        int dayOfMonth = dayOfYear0 - monthIndex0 * subDays + 1;
+        int monthIndex0;
+        int dayOfMonth;
+        if (profile.months().size() == 12) {
+            monthIndex0 = Math.min(11, dayOfYear0 / subDays);
+            dayOfMonth = dayOfYear0 - monthIndex0 * subDays + 1;
+        } else {
+            int seasonDays = subDays * 3;
+            monthIndex0 = Math.min(3, dayOfYear0 / seasonDays);
+            dayOfMonth = dayOfYear0 - monthIndex0 * seasonDays + 1;
+        }
         int dpw = Math.max(1, profile.daysPerWeek());
         int dayOfWeek = (int) Math.floorMod(abs, (long) dpw);
         Season season = worldDay == counterToday && AboutTimeSettings.seasons() ? s.season() : null;

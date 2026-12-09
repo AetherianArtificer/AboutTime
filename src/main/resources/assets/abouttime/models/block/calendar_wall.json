@@ -1,10 +1,23 @@
 {
   "parent": "block/block",
+  "gui_light": "front",
+  "display": {
+    "gui": {
+      "rotation": [0, 180, 0],
+      "translation": [0, 0, 0],
+      "scale": [0.95, 0.95, 0.95]
+    },
+    "fixed": {
+      "rotation": [0, 180, 0],
+      "translation": [0, 0, 6.5],
+      "scale": [0.95, 0.95, 0.95]
+    }
+  },
   "textures": {
     "particle": "minecraft:block/dark_oak_planks",
     "frame": "minecraft:block/dark_oak_planks",
-    "banner": "minecraft:block/red_terracotta",
-    "tile": "minecraft:block/white_concrete"
+    "banner": "abouttime:block/calendar_banner",
+    "tile": "abouttime:block/calendar_page"
   },
   "elements": [
     {
@@ -73,7 +86,7 @@
       "from": [2.5, 10.5, 14.5],
       "to":   [13.5, 13.5, 15.5],
       "faces": {
-        "north": { "texture": "#banner" },
+        "north": { "uv": [0, 0, 16, 16], "texture": "#banner" },
         "south": { "texture": "#banner" },
         "east":  { "texture": "#banner" },
         "west":  { "texture": "#banner" },
@@ -86,7 +99,7 @@
       "from": [2.5, 2.5, 14.5],
       "to":   [13.5, 10.5, 15.5],
       "faces": {
-        "north": { "texture": "#tile" },
+        "north": { "uv": [0, 0, 16, 16], "texture": "#tile" },
         "south": { "texture": "#tile" },
         "east":  { "texture": "#tile" },
         "west":  { "texture": "#tile" },

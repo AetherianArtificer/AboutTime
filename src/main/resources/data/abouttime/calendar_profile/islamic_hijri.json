@@ -1,0 +1,49 @@
+{
+  "schema": "abouttime:calendar/v1",
+  "display_name": { "translate": "calendar_profile.abouttime.islamic_hijri.name" },
+  "days_per_week": 7,
+  "weekdays": [
+    { "long": { "translate": "calendar_profile.abouttime.islamic_hijri.weekday.ahad" },
+      "short": { "translate": "calendar_profile.abouttime.islamic_hijri.weekday.ahad.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.islamic_hijri.weekday.ithnayn" },
+      "short": { "translate": "calendar_profile.abouttime.islamic_hijri.weekday.ithnayn.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.islamic_hijri.weekday.thulatha" },
+      "short": { "translate": "calendar_profile.abouttime.islamic_hijri.weekday.thulatha.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.islamic_hijri.weekday.arbaa" },
+      "short": { "translate": "calendar_profile.abouttime.islamic_hijri.weekday.arbaa.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.islamic_hijri.weekday.khamis" },
+      "short": { "translate": "calendar_profile.abouttime.islamic_hijri.weekday.khamis.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.islamic_hijri.weekday.jumua" },
+      "short": { "translate": "calendar_profile.abouttime.islamic_hijri.weekday.jumua.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.islamic_hijri.weekday.sabt" },
+      "short": { "translate": "calendar_profile.abouttime.islamic_hijri.weekday.sabt.short" } }
+  ],
+  "months": [
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.islamic_hijri.month.muharram"      } },
+    { "days": 29, "common_name": { "translate": "calendar_profile.abouttime.islamic_hijri.month.safar"         } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.islamic_hijri.month.rabi_awwal"    } },
+    { "days": 29, "common_name": { "translate": "calendar_profile.abouttime.islamic_hijri.month.rabi_thani"    } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.islamic_hijri.month.jumada_awwal"  } },
+    { "days": 29, "common_name": { "translate": "calendar_profile.abouttime.islamic_hijri.month.jumada_thani"  } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.islamic_hijri.month.rajab"         } },
+    { "days": 29, "common_name": { "translate": "calendar_profile.abouttime.islamic_hijri.month.shaban"        } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.islamic_hijri.month.ramadan"       } },
+    { "days": 29, "common_name": { "translate": "calendar_profile.abouttime.islamic_hijri.month.shawwal"       } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.islamic_hijri.month.dhu_alqidah"   } },
+    { "days": 29, "common_name": { "translate": "calendar_profile.abouttime.islamic_hijri.month.dhu_alhijjah"  } }
+  ],
+  "eras": [
+    { "name": { "translate": "calendar_profile.abouttime.islamic_hijri.era.ah" },
+      "start_year": 622,
+      "first_year_displayed_as": 1,
+      "direction": "ascending" }
+  ],
+  "formats": {
+    "long":         { "translate": "calendar_profile.abouttime.islamic_hijri.format.long" },
+    "with_weekday": { "translate": "calendar_profile.abouttime.islamic_hijri.format.with_weekday" }
+  },
+  "leap_rules": [
+    { "when": { "year_mod": 30, "in": [2, 5, 7, 10, 13, 16, 18, 21, 24, 26, 29] },
+      "add_day_to_month": 12 }
+  ]
+}

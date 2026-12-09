@@ -1,0 +1,6 @@
+{
+  "parent": "abouttime:block/date_detector_off",
+  "textures": {
+    "top": "abouttime:block/date_detector_top_on"
+  }
+}

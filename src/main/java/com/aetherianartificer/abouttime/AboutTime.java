@@ -5,10 +5,10 @@ import com.aetherianartificer.abouttime.api.impl.v1.AboutTimeApiV1Impl;
 import com.aetherianartificer.abouttime.calendar.AgeableCatchup;
 import com.aetherianartificer.abouttime.calendar.CalendarClientStore;
 import com.aetherianartificer.abouttime.calendar.CalendarProfileJsonLoader;
-import com.aetherianartificer.abouttime.calendar.CalendarStampActionC2SPayload;
-import com.aetherianartificer.abouttime.calendar.CalendarStampClientStore;
-import com.aetherianartificer.abouttime.calendar.CalendarStampServer;
-import com.aetherianartificer.abouttime.calendar.CalendarStampSyncPayload;
+import com.aetherianartificer.abouttime.calendar.CalendarStickerActionC2SPayload;
+import com.aetherianartificer.abouttime.calendar.CalendarStickerClientStore;
+import com.aetherianartificer.abouttime.calendar.CalendarStickerServer;
+import com.aetherianartificer.abouttime.calendar.CalendarStickerSyncPayload;
 import com.aetherianartificer.abouttime.calendar.CalendarSyncPayload;
 import com.aetherianartificer.abouttime.calendar.DynamicProfileSources;
 import com.aetherianartificer.abouttime.calendar.WorldCalendarTicker;
@@ -16,9 +16,13 @@ import com.aetherianartificer.abouttime.commands.CalendarCommands;
 import com.aetherianartificer.abouttime.compat.calendar.bridge.EclipticProfileSource;
 import com.aetherianartificer.abouttime.compat.calendar.bridge.SereneProfileSource;
 import com.aetherianartificer.abouttime.compat.calendar.bridge.TfcProfileSource;
+import com.aetherianartificer.abouttime.compat.colony.TownsteadBridge;
 import com.aetherianartificer.abouttime.compat.colony.VillagerBirthdays;
+import com.aetherianartificer.abouttime.compat.mess.BitOfAMessBridge;
+import com.aetherianartificer.abouttime.compat.moon.MoonCompatBridge;
 import com.aetherianartificer.abouttime.compat.pheno.PhenoBridge;
 import com.aetherianartificer.abouttime.compat.time.TimeControlBridge;
+import com.aetherianartificer.abouttime.time.DayLengthController;
 import com.aetherianartificer.abouttime.events.CalendarEventJsonLoader;
 import com.aetherianartificer.abouttime.events.CalendarMarkersClientStore;
 import com.aetherianartificer.abouttime.events.CalendarMarkersSyncPayload;
@@ -102,9 +106,15 @@ public class AboutTime {
         DynamicProfileSources.register(new TfcProfileSource());
         DynamicProfileSources.register(new SereneProfileSource());
         DynamicProfileSources.register(new EclipticProfileSource());
+        SereneProfileSource.registerMarkers();
+        EclipticProfileSource.registerMarkers();
         VillagerBirthdays.register();
+        TownsteadBridge.tryRegister();
         TimeControlBridge.registerAll();
+        DayLengthController.register();
+        MoonCompatBridge.registerAll();
         PhenoBridge.tryRegister();
+        BitOfAMessBridge.tryRegister();
         //? if forge {
         /*AboutTimeNetwork.register();
         *///?}
@@ -115,14 +125,14 @@ public class AboutTime {
         var registrar = event.registrar(MOD_ID).versioned("1");
         registrar.playToClient(CalendarSyncPayload.TYPE, CalendarSyncPayload.STREAM_CODEC,
                 (p, ctx) -> ctx.enqueueWork(() -> CalendarClientStore.setFrom(p)));
-        registrar.playToClient(CalendarStampSyncPayload.TYPE, CalendarStampSyncPayload.STREAM_CODEC,
-                (p, ctx) -> ctx.enqueueWork(() -> CalendarStampClientStore.setFrom(p)));
+        registrar.playToClient(CalendarStickerSyncPayload.TYPE, CalendarStickerSyncPayload.STREAM_CODEC,
+                (p, ctx) -> ctx.enqueueWork(() -> CalendarStickerClientStore.setFrom(p)));
         registrar.playToClient(CalendarMarkersSyncPayload.TYPE, CalendarMarkersSyncPayload.STREAM_CODEC,
                 (p, ctx) -> ctx.enqueueWork(() -> CalendarMarkersClientStore.set(p.markers())));
-        registrar.playToServer(CalendarStampActionC2SPayload.TYPE, CalendarStampActionC2SPayload.STREAM_CODEC,
+        registrar.playToServer(CalendarStickerActionC2SPayload.TYPE, CalendarStickerActionC2SPayload.STREAM_CODEC,
                 (p, ctx) -> ctx.enqueueWork(() -> {
-                    if (ctx.player() instanceof ServerPlayer sp && CalendarStampServer.apply(sp, p)) {
-                        CalendarSyncService.broadcastStamps(sp.getServer());
+                    if (ctx.player() instanceof ServerPlayer sp && CalendarStickerServer.apply(sp, p)) {
+                        CalendarSyncService.broadcastStickers(sp.getServer());
                     }
                 }));
     }
@@ -139,11 +149,15 @@ public class AboutTime {
 
     //? if neoforge {
     private void onServerTick(ServerTickEvent.Post event) {
+        DayLengthController.tick(event.getServer());
         WorldCalendarTicker.tick(event.getServer());
     }
     //?} else if forge {
     /*private void onServerTick(TickEvent.ServerTickEvent event) {
-        if (event.phase == TickEvent.Phase.END) WorldCalendarTicker.tick(event.getServer());
+        if (event.phase == TickEvent.Phase.END) {
+            DayLengthController.tick(event.getServer());
+            WorldCalendarTicker.tick(event.getServer());
+        }
     }
     *///?}
 
@@ -151,6 +165,7 @@ public class AboutTime {
         if (event.getEntity() instanceof ServerPlayer sp) {
             CalendarSyncService.syncPlayer(sp);
             AboutTimeAdvancements.onPlayerLogin(sp, sp.getServer());
+            BitOfAMessBridge.onPlayerLogin(sp);
         }
     }
 
@@ -163,11 +178,13 @@ public class AboutTime {
     }
 
     private void onServerStopping(ServerStoppingEvent event) {
+        DayLengthController.resetSessionState();
         WorldCalendarTicker.resetSessionState();
         AboutTimeAdvancements.resetSessionState();
+        BitOfAMessBridge.resetSessionState();
     }
 
     public static void broadcastCalendarSync(MinecraftServer server) { CalendarSyncService.broadcastCalendar(server); }
-    public static void broadcastStampsSync(MinecraftServer server) { CalendarSyncService.broadcastStamps(server); }
+    public static void broadcastStickersSync(MinecraftServer server) { CalendarSyncService.broadcastStickers(server); }
     public static void broadcastMarkersSync(MinecraftServer server) { CalendarSyncService.broadcastMarkers(server); }
 }

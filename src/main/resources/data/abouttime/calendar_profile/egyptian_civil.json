@@ -1,0 +1,19 @@
+{
+  "schema": "abouttime:calendar/v1",
+  "display_name": { "translate": "calendar_profile.abouttime.egyptian_civil.name" },
+  "days_per_week": 10,
+  "months": [
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.egyptian_civil.month.thoth"     } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.egyptian_civil.month.phaophi"   } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.egyptian_civil.month.athyr"     } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.egyptian_civil.month.choiak"    } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.egyptian_civil.month.tybi"      } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.egyptian_civil.month.mechir"    } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.egyptian_civil.month.phamenoth" } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.egyptian_civil.month.pharmuthi" } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.egyptian_civil.month.pachons"   } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.egyptian_civil.month.payni"     } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.egyptian_civil.month.epiphi"    } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.egyptian_civil.month.mesore"    } }
+  ]
+}

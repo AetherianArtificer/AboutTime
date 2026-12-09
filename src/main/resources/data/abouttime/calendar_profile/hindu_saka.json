@@ -1,0 +1,44 @@
+{
+  "schema": "abouttime:calendar/v1",
+  "display_name": { "translate": "calendar_profile.abouttime.hindu_saka.name" },
+  "days_per_week": 7,
+  "weekdays": [
+    { "long": { "translate": "calendar_profile.abouttime.hindu_saka.weekday.ravivara" },
+      "short": { "translate": "calendar_profile.abouttime.hindu_saka.weekday.ravivara.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.hindu_saka.weekday.somavara" },
+      "short": { "translate": "calendar_profile.abouttime.hindu_saka.weekday.somavara.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.hindu_saka.weekday.mangalavara" },
+      "short": { "translate": "calendar_profile.abouttime.hindu_saka.weekday.mangalavara.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.hindu_saka.weekday.budhavara" },
+      "short": { "translate": "calendar_profile.abouttime.hindu_saka.weekday.budhavara.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.hindu_saka.weekday.guruvara" },
+      "short": { "translate": "calendar_profile.abouttime.hindu_saka.weekday.guruvara.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.hindu_saka.weekday.shukravara" },
+      "short": { "translate": "calendar_profile.abouttime.hindu_saka.weekday.shukravara.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.hindu_saka.weekday.shanivara" },
+      "short": { "translate": "calendar_profile.abouttime.hindu_saka.weekday.shanivara.short" } }
+  ],
+  "months": [
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.hindu_saka.month.chaitra" } },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.hindu_saka.month.vaishakha" } },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.hindu_saka.month.jyeshtha" } },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.hindu_saka.month.ashadha" } },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.hindu_saka.month.shravana" } },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.hindu_saka.month.bhadrapada" } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.hindu_saka.month.ashwin" } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.hindu_saka.month.kartika" } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.hindu_saka.month.agrahayana" } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.hindu_saka.month.pausha" } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.hindu_saka.month.magha" } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.hindu_saka.month.phalguna" } }
+  ],
+  "eras": [
+    { "name": { "translate": "calendar_profile.abouttime.hindu_saka.era.se" },
+      "start_year": 78, "first_year_displayed_as": 1, "direction": "ascending" }
+  ],
+  "leap_rules": [
+    { "when": { "year_mod": 4,   "equals": 0 }, "add_day_to_month":      1 },
+    { "when": { "year_mod": 100, "equals": 0 }, "subtract_day_from_month": 1 },
+    { "when": { "year_mod": 400, "equals": 0 }, "add_day_to_month":      1 }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "values": [
+    "minecraft:gold_nugget",
+    "minecraft:gold_ingot",
+    "minecraft:iron_nugget",
+    "minecraft:iron_ingot",
+    "minecraft:copper_ingot",
+    "minecraft:netherite_scrap",
+    "minecraft:netherite_ingot",
+    { "id": "#c:nuggets", "required": false },
+    { "id": "#forge:nuggets", "required": false },
+    { "id": "#c:ingots", "required": false },
+    { "id": "#forge:ingots", "required": false }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "abouttime:calendar/v1",
+  "display_name": { "translate": "calendar_profile.abouttime.persian_solar_hijri.name" },
+  "days_per_week": 7,
+  "weekdays": [
+    { "long": { "translate": "calendar_profile.abouttime.persian_solar_hijri.weekday.shanbeh" },
+      "short": { "translate": "calendar_profile.abouttime.persian_solar_hijri.weekday.shanbeh.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.persian_solar_hijri.weekday.yekshanbeh" },
+      "short": { "translate": "calendar_profile.abouttime.persian_solar_hijri.weekday.yekshanbeh.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.persian_solar_hijri.weekday.doshanbeh" },
+      "short": { "translate": "calendar_profile.abouttime.persian_solar_hijri.weekday.doshanbeh.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.persian_solar_hijri.weekday.seshanbeh" },
+      "short": { "translate": "calendar_profile.abouttime.persian_solar_hijri.weekday.seshanbeh.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.persian_solar_hijri.weekday.chaharshanbeh" },
+      "short": { "translate": "calendar_profile.abouttime.persian_solar_hijri.weekday.chaharshanbeh.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.persian_solar_hijri.weekday.panjshanbeh" },
+      "short": { "translate": "calendar_profile.abouttime.persian_solar_hijri.weekday.panjshanbeh.short" } },
+    { "long": { "translate": "calendar_profile.abouttime.persian_solar_hijri.weekday.jomeh" },
+      "short": { "translate": "calendar_profile.abouttime.persian_solar_hijri.weekday.jomeh.short" } }
+  ],
+  "months": [
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.persian_solar_hijri.month.farvardin"   } },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.persian_solar_hijri.month.ordibehesht" } },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.persian_solar_hijri.month.khordad"     } },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.persian_solar_hijri.month.tir"         } },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.persian_solar_hijri.month.mordad"      } },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.persian_solar_hijri.month.shahrivar"   } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.persian_solar_hijri.month.mehr"        } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.persian_solar_hijri.month.aban"        } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.persian_solar_hijri.month.azar"        } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.persian_solar_hijri.month.dey"         } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.persian_solar_hijri.month.bahman"      } },
+    { "days": 29, "common_name": { "translate": "calendar_profile.abouttime.persian_solar_hijri.month.esfand"      } }
+  ],
+  "eras": [
+    { "name": { "translate": "calendar_profile.abouttime.persian_solar_hijri.era.ap" },
+      "start_year": 622,
+      "first_year_displayed_as": 1,
+      "direction": "ascending" }
+  ],
+  "leap_rules": [
+    { "when": { "year_mod": 33, "in": [1, 5, 9, 13, 17, 22, 26, 30] },
+      "add_day_to_month": 12 }
+  ]
+}

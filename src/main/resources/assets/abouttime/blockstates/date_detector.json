@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "power=0":  { "model": "abouttime:block/date_detector_off" },
+    "power=1":  { "model": "abouttime:block/date_detector_on" },
+    "power=2":  { "model": "abouttime:block/date_detector_on" },
+    "power=3":  { "model": "abouttime:block/date_detector_on" },
+    "power=4":  { "model": "abouttime:block/date_detector_on" },
+    "power=5":  { "model": "abouttime:block/date_detector_on" },
+    "power=6":  { "model": "abouttime:block/date_detector_on" },
+    "power=7":  { "model": "abouttime:block/date_detector_on" },
+    "power=8":  { "model": "abouttime:block/date_detector_on" },
+    "power=9":  { "model": "abouttime:block/date_detector_on" },
+    "power=10": { "model": "abouttime:block/date_detector_on" },
+    "power=11": { "model": "abouttime:block/date_detector_on" },
+    "power=12": { "model": "abouttime:block/date_detector_on" },
+    "power=13": { "model": "abouttime:block/date_detector_on" },
+    "power=14": { "model": "abouttime:block/date_detector_on" },
+    "power=15": { "model": "abouttime:block/date_detector_on" }
+  }
+}

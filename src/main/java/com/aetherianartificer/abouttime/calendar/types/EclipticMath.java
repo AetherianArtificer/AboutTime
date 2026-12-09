@@ -43,12 +43,20 @@ public class EclipticMath implements CalendarType {
 
         int year = (int) Math.floorDiv(abs, (long) daysPerYear) + epochYearOffset;
         int dayOfYear0 = (int) Math.floorMod(abs, (long) daysPerYear);
-        int termIndex0 = dayOfYear0 / termLen;
-        int dayOfMonth = dayOfYear0 - termIndex0 * termLen + 1;
+        int monthIndex0;
+        int dayOfMonth;
+        if (profile.months().size() == TERMS_PER_YEAR) {
+            monthIndex0 = Math.min(TERMS_PER_YEAR - 1, dayOfYear0 / termLen);
+            dayOfMonth = dayOfYear0 - monthIndex0 * termLen + 1;
+        } else {
+            int seasonDays = termLen * 6;
+            monthIndex0 = Math.min(3, dayOfYear0 / seasonDays);
+            dayOfMonth = dayOfYear0 - monthIndex0 * seasonDays + 1;
+        }
         int dpw = Math.max(1, profile.daysPerWeek());
         int dayOfWeek = (int) Math.floorMod(abs, (long) dpw);
         Season season = worldDay == counterToday && AboutTimeSettings.seasons() ? s.season() : null;
 
-        return new CalendarDate(year, termIndex0 + 1, dayOfMonth, dayOfWeek, dayOfYear0 + 1, season);
+        return new CalendarDate(year, monthIndex0 + 1, dayOfMonth, dayOfWeek, dayOfYear0 + 1, season);
     }
 }

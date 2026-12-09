@@ -1,0 +1,116 @@
+{
+  "parent": "block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "abouttime:block/hourglass_frame",
+    "frame": "abouttime:block/hourglass_frame",
+    "glass": "abouttime:block/hourglass_glass"
+  },
+  "elements": [
+    {
+      "name": "base",
+      "from": [4, 0, 4],
+      "to": [12, 1.5, 12],
+      "faces": {
+        "north": { "uv": [0, 0, 16, 3], "texture": "#frame" },
+        "south": { "uv": [0, 0, 16, 3], "texture": "#frame" },
+        "east":  { "uv": [0, 0, 16, 3], "texture": "#frame" },
+        "west":  { "uv": [0, 0, 16, 3], "texture": "#frame" },
+        "up":    { "uv": [0, 0, 16, 16], "texture": "#frame" },
+        "down":  { "uv": [0, 0, 16, 16], "texture": "#frame" }
+      }
+    },
+    {
+      "name": "cap",
+      "from": [4, 12.5, 4],
+      "to": [12, 14, 12],
+      "faces": {
+        "north": { "uv": [0, 0, 16, 3], "texture": "#frame" },
+        "south": { "uv": [0, 0, 16, 3], "texture": "#frame" },
+        "east":  { "uv": [0, 0, 16, 3], "texture": "#frame" },
+        "west":  { "uv": [0, 0, 16, 3], "texture": "#frame" },
+        "up":    { "uv": [0, 0, 16, 16], "texture": "#frame" },
+        "down":  { "uv": [0, 0, 16, 16], "texture": "#frame" }
+      }
+    },
+    {
+      "name": "post_nw",
+      "from": [4.5, 1.5, 4.5],
+      "to": [5.5, 12.5, 5.5],
+      "faces": {
+        "north": { "uv": [1, 0, 3, 16], "texture": "#frame" },
+        "south": { "uv": [1, 0, 3, 16], "texture": "#frame" },
+        "east":  { "uv": [1, 0, 3, 16], "texture": "#frame" },
+        "west":  { "uv": [1, 0, 3, 16], "texture": "#frame" }
+      }
+    },
+    {
+      "name": "post_ne",
+      "from": [10.5, 1.5, 4.5],
+      "to": [11.5, 12.5, 5.5],
+      "faces": {
+        "north": { "uv": [1, 0, 3, 16], "texture": "#frame" },
+        "south": { "uv": [1, 0, 3, 16], "texture": "#frame" },
+        "east":  { "uv": [1, 0, 3, 16], "texture": "#frame" },
+        "west":  { "uv": [1, 0, 3, 16], "texture": "#frame" }
+      }
+    },
+    {
+      "name": "post_sw",
+      "from": [4.5, 1.5, 10.5],
+      "to": [5.5, 12.5, 11.5],
+      "faces": {
+        "north": { "uv": [1, 0, 3, 16], "texture": "#frame" },
+        "south": { "uv": [1, 0, 3, 16], "texture": "#frame" },
+        "east":  { "uv": [1, 0, 3, 16], "texture": "#frame" },
+        "west":  { "uv": [1, 0, 3, 16], "texture": "#frame" }
+      }
+    },
+    {
+      "name": "post_se",
+      "from": [10.5, 1.5, 10.5],
+      "to": [11.5, 12.5, 11.5],
+      "faces": {
+        "north": { "uv": [1, 0, 3, 16], "texture": "#frame" },
+        "south": { "uv": [1, 0, 3, 16], "texture": "#frame" },
+        "east":  { "uv": [1, 0, 3, 16], "texture": "#frame" },
+        "west":  { "uv": [1, 0, 3, 16], "texture": "#frame" }
+      }
+    },
+    {
+      "name": "bottom_bulb",
+      "from": [5.5, 1.5, 5.5],
+      "to": [10.5, 6.5, 10.5],
+      "faces": {
+        "north": { "uv": [0, 0, 16, 16], "texture": "#glass" },
+        "south": { "uv": [0, 0, 16, 16], "texture": "#glass" },
+        "east":  { "uv": [0, 0, 16, 16], "texture": "#glass" },
+        "west":  { "uv": [0, 0, 16, 16], "texture": "#glass" },
+        "up":    { "uv": [0, 0, 16, 16], "texture": "#glass" }
+      }
+    },
+    {
+      "name": "neck",
+      "from": [7, 6.5, 7],
+      "to": [9, 7.5, 9],
+      "faces": {
+        "north": { "uv": [0, 0, 16, 16], "texture": "#glass" },
+        "south": { "uv": [0, 0, 16, 16], "texture": "#glass" },
+        "east":  { "uv": [0, 0, 16, 16], "texture": "#glass" },
+        "west":  { "uv": [0, 0, 16, 16], "texture": "#glass" }
+      }
+    },
+    {
+      "name": "top_bulb",
+      "from": [5.5, 7.5, 5.5],
+      "to": [10.5, 12.5, 10.5],
+      "faces": {
+        "north": { "uv": [0, 0, 16, 16], "texture": "#glass" },
+        "south": { "uv": [0, 0, 16, 16], "texture": "#glass" },
+        "east":  { "uv": [0, 0, 16, 16], "texture": "#glass" },
+        "west":  { "uv": [0, 0, 16, 16], "texture": "#glass" },
+        "down":  { "uv": [0, 0, 16, 16], "texture": "#glass" }
+      }
+    }
+  ]
+}

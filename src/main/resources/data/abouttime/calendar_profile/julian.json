@@ -1,0 +1,44 @@
+{
+  "schema": "abouttime:calendar/v1",
+  "display_name": { "translate": "calendar_profile.abouttime.julian.name" },
+  "days_per_week": 7,
+  "weekdays": [
+    { "long":  { "translate": "calendar_profile.abouttime.julian.weekday.lunae" },
+      "short": { "translate": "calendar_profile.abouttime.julian.weekday.lunae.short" } },
+    { "long":  { "translate": "calendar_profile.abouttime.julian.weekday.martis" },
+      "short": { "translate": "calendar_profile.abouttime.julian.weekday.martis.short" } },
+    { "long":  { "translate": "calendar_profile.abouttime.julian.weekday.mercurii" },
+      "short": { "translate": "calendar_profile.abouttime.julian.weekday.mercurii.short" } },
+    { "long":  { "translate": "calendar_profile.abouttime.julian.weekday.iovis" },
+      "short": { "translate": "calendar_profile.abouttime.julian.weekday.iovis.short" } },
+    { "long":  { "translate": "calendar_profile.abouttime.julian.weekday.veneris" },
+      "short": { "translate": "calendar_profile.abouttime.julian.weekday.veneris.short" } },
+    { "long":  { "translate": "calendar_profile.abouttime.julian.weekday.saturni" },
+      "short": { "translate": "calendar_profile.abouttime.julian.weekday.saturni.short" } },
+    { "long":  { "translate": "calendar_profile.abouttime.julian.weekday.solis" },
+      "short": { "translate": "calendar_profile.abouttime.julian.weekday.solis.short" } }
+  ],
+  "months": [
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.julian.month.ianuarius"  } },
+    { "days": 28, "common_name": { "translate": "calendar_profile.abouttime.julian.month.februarius" } },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.julian.month.martius"    } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.julian.month.aprilis"    } },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.julian.month.maius"      } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.julian.month.iunius"     } },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.julian.month.iulius"     } },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.julian.month.augustus"   } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.julian.month.september"  } },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.julian.month.october"    } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.julian.month.november"   } },
+    { "days": 31, "common_name": { "translate": "calendar_profile.abouttime.julian.month.december"   } }
+  ],
+  "eras": [
+    { "name": { "translate": "calendar_profile.abouttime.julian.era.auc" },
+      "start_year": -752,
+      "first_year_displayed_as": 1,
+      "direction": "ascending" }
+  ],
+  "leap_rules": [
+    { "when": { "year_mod": 4, "equals": 0 }, "add_day_to_month": 2 }
+  ]
+}

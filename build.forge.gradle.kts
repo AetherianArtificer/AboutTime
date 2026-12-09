@@ -45,6 +45,7 @@ minecraft {
 
 repositories {
     maven("https://www.cursemaven.com") { content { includeGroup("curse.maven") } }
+    maven("https://maven.blamejared.com/") { content { includeGroup("mezz.jei") } }
     mavenCentral()
     // Local jars (Switchboard) resolved by name so ForgeGradle can remap and jarJar can embed them.
     flatDir { dirs(rootProject.file("libs")) }
@@ -56,6 +57,9 @@ dependencies {
     "minecraft"("net.minecraftforge:forge:1.20.1-47.3.0")
     // Jade plugin API (runtime optional; plugin class is only loaded by Jade's scan).
     compileOnly(fg.deobf("curse.maven:jade-324717:6271651"))
+    // JEI plugin API (runtime optional; plugin class is only loaded by JEI's scan).
+    compileOnly(fg.deobf("mezz.jei:jei-1.20.1-common-api:15.20.0.106"))
+    compileOnly(fg.deobf("mezz.jei:jei-1.20.1-forge-api:15.20.0.106"))
     // Switchboard, the shared world-setup wizard: compile against its API, run and bundle the full jar.
     val switchboardVersion = property("switchboard_version") as String
     compileOnly("com.aetherianartificer:switchboard-api:$switchboardVersion+1.20.1-v1")

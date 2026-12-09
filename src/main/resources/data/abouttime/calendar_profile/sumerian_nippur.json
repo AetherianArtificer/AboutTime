@@ -1,0 +1,19 @@
+{
+  "schema": "abouttime:calendar/v1",
+  "display_name": { "translate": "calendar_profile.abouttime.sumerian_nippur.name" },
+  "days_per_week": 7,
+  "months": [
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.sumerian_nippur.month.nisanu"      } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.sumerian_nippur.month.ayaru"       } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.sumerian_nippur.month.simanu"      } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.sumerian_nippur.month.duuzu"       } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.sumerian_nippur.month.abu"         } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.sumerian_nippur.month.ululu"       } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.sumerian_nippur.month.tashritu"    } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.sumerian_nippur.month.arahsamna"   } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.sumerian_nippur.month.kislimu"     } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.sumerian_nippur.month.tebetu"      } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.sumerian_nippur.month.shabatu"     } },
+    { "days": 30, "common_name": { "translate": "calendar_profile.abouttime.sumerian_nippur.month.adaru"       } }
+  ]
+}
