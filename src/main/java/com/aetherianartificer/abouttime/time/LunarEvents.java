@@ -5,7 +5,9 @@ import com.aetherianartificer.abouttime.events.CalendarMarkers;
 import com.aetherianartificer.abouttime.switchboard.AboutTimeSettings;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.Nullable;
 
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -23,7 +25,17 @@ public final class LunarEvents {
 
     private record Entry(String id, int priority, Provider provider) {}
 
+    private record ActiveCache(
+            WeakReference<Level> levelRef,
+            long gameTime,
+            long dayTime,
+            boolean raining,
+            Optional<LunarEvent> value
+    ) {}
+
     private static final CopyOnWriteArrayList<Entry> PROVIDERS = new CopyOnWriteArrayList<>();
+    private static volatile @Nullable ActiveCache clientActiveCache;
+    private static volatile @Nullable ActiveCache serverActiveCache;
 
     static {
         CalendarMarkers.registerProvider("abouttime:lunar", LunarEvents::collectForecastMarkers);
@@ -36,17 +48,44 @@ public final class LunarEvents {
         PROVIDERS.removeIf(e -> e.id.equals(id));
         PROVIDERS.add(new Entry(id, priority, provider));
         PROVIDERS.sort(Comparator.comparingInt(Entry::priority).reversed());
+        invalidateCache();
+    }
+
+    public static void invalidateCache() {
+        clientActiveCache = null;
+        serverActiveCache = null;
     }
 
     public static Optional<LunarEvent> active(Level level) {
-        if (level == null) return Optional.empty();
+        if (level == null || PROVIDERS.isEmpty()) return Optional.empty();
+        long gameTime = level.getGameTime();
+        long dayTime = level.getDayTime();
+        boolean raining = level.isRaining();
+
+        ActiveCache cached = level.isClientSide() ? clientActiveCache : serverActiveCache;
+        if (cached != null
+                && cached.levelRef.get() == level
+                && cached.gameTime == gameTime
+                && cached.dayTime == dayTime
+                && cached.raining == raining) {
+            return cached.value;
+        }
+
+        Optional<LunarEvent> resolved = Optional.empty();
         for (Entry e : PROVIDERS) {
             try {
                 Optional<LunarEvent> res = e.provider.activeEvent(level);
-                if (res != null && res.isPresent()) return res;
+                if (res != null && res.isPresent()) {
+                    resolved = res;
+                    break;
+                }
             } catch (Throwable ignored) {}
         }
-        return Optional.empty();
+
+        ActiveCache next = new ActiveCache(new WeakReference<>(level), gameTime, dayTime, raining, resolved);
+        if (level.isClientSide()) clientActiveCache = next;
+        else serverActiveCache = next;
+        return resolved;
     }
 
     public static int redstonePower(Level level) {

@@ -54,9 +54,27 @@ public class CalendarBlockEntityRenderer implements BlockEntityRenderer<Calendar
     private static final float FLOOR_FACE_DEPTH = -0.46875f;
 
     private final Font font;
+    private CalendarClientStore.Snapshot cachedSnap;
+    private String cachedMonthName = "";
+    private String cachedDayStr = "";
+    private String cachedWeekdayStr = "";
+    private static volatile TextureAtlasSprite cachedWhiteSprite;
 
     public CalendarBlockEntityRenderer(BlockEntityRendererProvider.Context ctx) {
         this.font = ctx.getFont();
+    }
+
+    public static void clearSpriteCache() {
+        cachedWhiteSprite = null;
+    }
+
+    private static TextureAtlasSprite whiteSprite() {
+        TextureAtlasSprite s = cachedWhiteSprite;
+        if (s == null) {
+            s = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(WHITE_SPRITE);
+            cachedWhiteSprite = s;
+        }
+        return s;
     }
 
     @Override
@@ -70,11 +88,17 @@ public class CalendarBlockEntityRenderer implements BlockEntityRenderer<Calendar
         Direction facing = state.getValue(CalendarBlock.FACING);
         CalendarStyle style = be.style();
 
-        String monthName = snap.monthComponent().getString();
-        String dayStr = Integer.toString(snap.dayOfMonth());
-        String weekdayStr = (snap.hasWeekdays() && snap.dayOfWeek() >= 0 && snap.dayOfWeek() < snap.weekdays().size())
-                ? snap.weekdays().get(snap.dayOfWeek()).longComponent().getString()
-                : "";
+        if (cachedSnap != snap) {
+            cachedMonthName = snap.monthComponent().getString();
+            cachedDayStr = Integer.toString(snap.dayOfMonth());
+            cachedWeekdayStr = (snap.hasWeekdays() && snap.dayOfWeek() >= 0 && snap.dayOfWeek() < snap.weekdays().size())
+                    ? snap.weekdays().get(snap.dayOfWeek()).longComponent().getString()
+                    : "";
+            cachedSnap = snap;
+        }
+        String monthName = cachedMonthName;
+        String dayStr = cachedDayStr;
+        String weekdayStr = cachedWeekdayStr;
 
         int renderLight = style.glowing() ? LightTexture.FULL_BRIGHT : light;
         int dayColor = style.goldInk() ? GOLD_INK_FG : style.paper().defaultOutsideTextColor();
@@ -154,9 +178,7 @@ public class CalendarBlockEntityRenderer implements BlockEntityRenderer<Calendar
      * and bright holly-and-berry sprigs in the upper corners.
      */
     private static void renderFestiveTrim(PoseStack poseStack, MultiBufferSource buffers, int light, int overlay) {
-        TextureAtlasSprite sprite = Minecraft.getInstance()
-                .getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
-                .apply(WHITE_SPRITE);
+        TextureAtlasSprite sprite = whiteSprite();
         VertexConsumer vc = buffers.getBuffer(RenderType.entityTranslucent(InventoryMenu.BLOCK_ATLAS));
         PoseStack.Pose pose = poseStack.last();
         float u0 = sprite.getU0(), u1 = sprite.getU1(), v0 = sprite.getV0(), v1 = sprite.getV1();
@@ -196,9 +218,7 @@ public class CalendarBlockEntityRenderer implements BlockEntityRenderer<Calendar
 
     private static void renderDustVeil(PoseStack poseStack, MultiBufferSource buffers,
                                        float dust, long seed, int light, int overlay) {
-        TextureAtlasSprite sprite = Minecraft.getInstance()
-                .getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
-                .apply(WHITE_SPRITE);
+        TextureAtlasSprite sprite = whiteSprite();
         VertexConsumer vc = buffers.getBuffer(RenderType.entityTranslucent(InventoryMenu.BLOCK_ATLAS));
         PoseStack.Pose pose = poseStack.last();
         float u0 = sprite.getU0(), u1 = sprite.getU1(), v0 = sprite.getV0(), v1 = sprite.getV1();

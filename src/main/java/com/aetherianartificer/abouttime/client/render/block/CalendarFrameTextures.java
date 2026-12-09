@@ -30,6 +30,8 @@ public final class CalendarFrameTextures {
 
     public static void clearCache() {
         CACHE.clear();
+        CalendarBlockEntityRenderer.clearSpriteCache();
+        HourglassBlockEntityRenderer.clearSpriteCache();
     }
 
     public static ResolvedTexture resolve(@Nullable ResourceLocation frameBlockId) {

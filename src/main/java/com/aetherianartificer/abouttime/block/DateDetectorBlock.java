@@ -133,19 +133,52 @@ public class DateDetectorBlock extends Block implements EntityBlock {
         return InteractionResult.CONSUME;
     }
 
-    public static int computeSignal(@Nullable MinecraftServer server, Mode mode) {
-        if (server == null) return 0;
-        CalendarDate today = AboutTimeCalendar.today(server);
-        if (today == CalendarDate.UNKNOWN) return 0;
+    private static final int MODE_COUNT = Mode.values().length;
+    private static @Nullable MinecraftServer cachedServer;
+    private static long cachedTick = Long.MIN_VALUE;
+    private static long cachedDayTime = Long.MIN_VALUE;
+    private static final int[] cachedSignals = new int[MODE_COUNT];
 
-        return switch (mode) {
-            case HOLIDAY -> isSpecialDay(server, today) ? 15 : 0;
-            case MONTH -> clampPower(today.monthIndex());
-            case SEASON -> seasonPower(today.season());
-            case WEEKDAY -> clampPower(today.dayOfWeek() + 1);
-            case TIME_OF_DAY -> timeOfDayPower(server);
-            case MOON_PHASE -> LunarEvents.redstonePower(server.overworld());
-        };
+    public static void invalidateCache() {
+        cachedServer = null;
+        cachedTick = Long.MIN_VALUE;
+        cachedDayTime = Long.MIN_VALUE;
+    }
+
+    public static int computeSignal(@Nullable MinecraftServer server, Mode mode) {
+        if (server == null || mode == null) return 0;
+        var overworld = server.overworld();
+        if (overworld == null) return 0;
+
+        long tick = overworld.getGameTime();
+        long dayTime = overworld.getDayTime();
+        if (cachedServer != server || cachedTick != tick || cachedDayTime != dayTime) {
+            cachedServer = server;
+            cachedTick = tick;
+            cachedDayTime = dayTime;
+            java.util.Arrays.fill(cachedSignals, -1);
+        }
+
+        int ord = mode.ordinal();
+        int cached = cachedSignals[ord];
+        if (cached >= 0) return cached;
+
+        CalendarDate today = AboutTimeCalendar.today(server);
+        int result;
+        if (today == CalendarDate.UNKNOWN) {
+            result = 0;
+        } else {
+            result = switch (mode) {
+                case HOLIDAY -> isSpecialDay(server, today) ? 15 : 0;
+                case MONTH -> clampPower(today.monthIndex());
+                case SEASON -> seasonPower(today.season());
+                case WEEKDAY -> clampPower(today.dayOfWeek() + 1);
+                case TIME_OF_DAY -> timeOfDayPower(server);
+                case MOON_PHASE -> LunarEvents.redstonePower(overworld);
+            };
+        }
+        cachedSignals[ord] = result;
+        return result;
     }
 
     private static int timeOfDayPower(MinecraftServer server) {
@@ -156,9 +189,7 @@ public class DateDetectorBlock extends Block implements EntityBlock {
     }
 
     private static boolean isSpecialDay(MinecraftServer server, CalendarDate today) {
-        if (!CalendarMarkers.forDay(server, today.year(), today.monthIndex(), today.dayOfMonth()).isEmpty()) {
-            return true;
-        }
+        // Fast path: check public stickers and active lunar events before invoking full monthly marker providers.
         for (CalendarSticker sticker : CalendarStickerSavedData.get(server).all()) {
             if (sticker.isPublic()
                     && sticker.year() == today.year()
@@ -167,7 +198,10 @@ public class DateDetectorBlock extends Block implements EntityBlock {
                 return true;
             }
         }
-        return false;
+        if (LunarEvents.active(server.overworld()).isPresent()) {
+            return true;
+        }
+        return !CalendarMarkers.forDay(server, today.year(), today.monthIndex(), today.dayOfMonth()).isEmpty();
     }
 
     private static int seasonPower(@Nullable Season season) {

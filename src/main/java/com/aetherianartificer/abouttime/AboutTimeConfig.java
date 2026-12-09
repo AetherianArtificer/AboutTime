@@ -173,26 +173,32 @@ public final class AboutTimeConfig {
     // so a world's own choices take effect. Only the per-player client values are read here.
 
     public static HudMode getHudMode() {
+        if (!CLIENT_SPEC.isLoaded()) return HudMode.OFF;
         try { return HUD_MODE.get(); } catch (Exception e) { return HudMode.OFF; }
     }
 
     public static HudPosition getHudPosition() {
+        if (!CLIENT_SPEC.isLoaded()) return HudPosition.TOP_LEFT;
         try { return HUD_POSITION.get(); } catch (Exception e) { return HudPosition.TOP_LEFT; }
     }
 
     public static boolean isHud24HourClock() {
+        if (!CLIENT_SPEC.isLoaded()) return false;
         try { return HUD_24_HOUR_CLOCK.get(); } catch (Exception e) { return false; }
     }
 
     public static boolean isHudAutoYield() {
+        if (!CLIENT_SPEC.isLoaded()) return true;
         try { return HUD_AUTO_YIELD.get(); } catch (Exception e) { return true; }
     }
 
     public static boolean isReduceMotion() {
+        if (!CLIENT_SPEC.isLoaded()) return false;
         try { return REDUCE_MOTION.get(); } catch (Exception e) { return false; }
     }
 
     public static boolean isFestiveEasterEgg() {
+        if (!CLIENT_SPEC.isLoaded()) return true;
         try { return FESTIVE_EASTER_EGG.get(); } catch (Exception e) { return true; }
     }
 

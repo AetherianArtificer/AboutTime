@@ -182,6 +182,8 @@ public class AboutTime {
         WorldCalendarTicker.resetSessionState();
         AboutTimeAdvancements.resetSessionState();
         BitOfAMessBridge.resetSessionState();
+        com.aetherianartificer.abouttime.block.DateDetectorBlock.invalidateCache();
+        com.aetherianartificer.abouttime.time.LunarEvents.invalidateCache();
     }
 
     public static void broadcastCalendarSync(MinecraftServer server) { CalendarSyncService.broadcastCalendar(server); }

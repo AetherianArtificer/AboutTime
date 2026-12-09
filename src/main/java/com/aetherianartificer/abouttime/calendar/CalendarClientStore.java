@@ -6,10 +6,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
-import java.util.Map;
-import java.util.WeakHashMap;
 
 public final class CalendarClientStore {
 
@@ -80,9 +77,7 @@ public final class CalendarClientStore {
 
         // Anchored to today so season-mod years and stretched profiles stay aligned across year boundaries.
         public long worldDayAtYearStart(int displayYear) {
-            long todayStart = LeapEngine.worldDayAtYearStart(engineMonths(), leapRules, year, epochYearOffset);
-            long shift = todayStart + (dayOfYear - 1) - worldDay;
-            return LeapEngine.worldDayAtYearStart(engineMonths(), leapRules, displayYear, epochYearOffset) - shift;
+            return LeapEngine.worldDayAtYearStart(engineMonths(), leapRules, displayYear, epochYearOffset) - todayShiftFor(this);
         }
 
         @Nullable
@@ -106,18 +101,32 @@ public final class CalendarClientStore {
     }
 
     private static volatile @Nullable Snapshot current;
+    private static volatile @Nullable Snapshot lastEngineSnap;
+    private static volatile List<MonthDef> lastEngineMonths = List.of();
+    private static volatile long lastShiftWorldDay = Long.MIN_VALUE;
+    private static volatile @Nullable Snapshot lastShiftSnap;
 
-    private static final Map<Snapshot, List<MonthDef>> ENGINE_MONTHS_CACHE =
-            Collections.synchronizedMap(new WeakHashMap<>());
+    private static final long REAL_DATE_CACHE_NANOS = 60_000_000_000L;
+    private static volatile long festiveRealCheckedNanos = Long.MIN_VALUE;
+    private static volatile boolean festiveRealCached = false;
 
     static List<MonthDef> engineMonthsFor(Snapshot snap) {
-        List<MonthDef> cached = ENGINE_MONTHS_CACHE.get(snap);
-        if (cached != null) return cached;
+        if (lastEngineSnap == snap) return lastEngineMonths;
         List<MonthDef> built = new ArrayList<>(snap.months().size());
         for (MonthSpec m : snap.months()) built.add(new MonthDef(m.nameComponent(), m.days()));
-        cached = List.copyOf(built);
-        ENGINE_MONTHS_CACHE.put(snap, cached);
-        return cached;
+        List<MonthDef> immutable = List.copyOf(built);
+        lastEngineMonths = immutable;
+        lastEngineSnap = snap;
+        return immutable;
+    }
+
+    static long todayShiftFor(Snapshot snap) {
+        if (lastShiftSnap == snap) return lastShiftWorldDay;
+        long todayStart = LeapEngine.worldDayAtYearStart(engineMonthsFor(snap), snap.leapRules(), snap.year(), snap.epochYearOffset());
+        long shift = todayStart + (snap.dayOfYear() - 1) - snap.worldDay();
+        lastShiftWorldDay = shift;
+        lastShiftSnap = snap;
+        return shift;
     }
 
     private CalendarClientStore() {}
@@ -162,7 +171,12 @@ public final class CalendarClientStore {
     @Nullable
     public static Snapshot get() { return current; }
 
-    public static void clear() { current = null; }
+    public static void clear() {
+        current = null;
+        lastEngineSnap = null;
+        lastEngineMonths = List.of();
+        lastShiftSnap = null;
+    }
 
     /**
      * Classic Minecraft-style holiday Easter egg: active on Dec 24-26 either by real-world date
@@ -170,10 +184,15 @@ public final class CalendarClientStore {
      */
     public static boolean isFestiveHoliday() {
         if (!AboutTimeConfig.isFestiveEasterEgg()) return false;
-        LocalDate real = LocalDate.now();
-        if (real.getMonthValue() == 12 && real.getDayOfMonth() >= 24 && real.getDayOfMonth() <= 26) {
-            return true;
+        long now = System.nanoTime();
+        boolean realFestive = festiveRealCached;
+        if (festiveRealCheckedNanos == Long.MIN_VALUE || (now - festiveRealCheckedNanos) >= REAL_DATE_CACHE_NANOS) {
+            LocalDate real = LocalDate.now();
+            realFestive = real.getMonthValue() == 12 && real.getDayOfMonth() >= 24 && real.getDayOfMonth() <= 26;
+            festiveRealCached = realFestive;
+            festiveRealCheckedNanos = now;
         }
+        if (realFestive) return true;
         Snapshot snap = current;
         return snap != null
                 && snap.months().size() == 12

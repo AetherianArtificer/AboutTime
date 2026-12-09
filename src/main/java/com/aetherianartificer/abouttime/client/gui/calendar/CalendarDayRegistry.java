@@ -124,6 +124,11 @@ public final class CalendarDayRegistry {
         return null;
     }
 
+    private static volatile long cachedTodayMarkersRev = -1L;
+    private static volatile int cachedTodayY, cachedTodayM, cachedTodayD;
+    private static volatile @Nullable String cachedTodayLunarId;
+    private static volatile List<CalendarMarker> cachedTodayMerged = List.of();
+
     /**
      * Returns priority-sorted markers for a calendar day, automatically augmenting Today with
      * any currently active live LunarEvent (e.g. Blood Moon or Bad Moon Rising) when moon phases
@@ -131,6 +136,7 @@ public final class CalendarDayRegistry {
      */
     public static List<CalendarMarker> resolvedMarkersForDay(@Nullable CalendarClientStore.Snapshot snap,
                                                            int year, int month, int day) {
+        // CalendarMarkersClientStore.forDay() already returns an immutable priority-sorted list.
         List<CalendarMarker> base = CalendarMarkersClientStore.forDay(year, month, day);
         boolean isToday = snap != null && year == snap.year() && month == snap.monthIndex() && day == snap.dayOfMonth();
         if (isToday && AboutTimeSettings.showMoonPhases() && findLunarMarker(base) == null) {
@@ -138,6 +144,12 @@ public final class CalendarDayRegistry {
             if (mc != null && mc.level != null) {
                 LunarEvent active = LunarEvents.active(mc.level).orElse(null);
                 if (active != null) {
+                    long rev = CalendarMarkersClientStore.revision();
+                    if (cachedTodayMarkersRev == rev
+                            && cachedTodayY == year && cachedTodayM == month && cachedTodayD == day
+                            && active.id().equals(cachedTodayLunarId)) {
+                        return cachedTodayMerged;
+                    }
                     List<CalendarMarker> merged = new ArrayList<>(base.size() + 1);
                     merged.addAll(base);
                     merged.add(CalendarMarker.fromComponents(
@@ -151,11 +163,18 @@ public final class CalendarDayRegistry {
                             year, month, day,
                             false
                     ));
-                    return sortByPriority(merged);
+                    List<CalendarMarker> sorted = List.copyOf(sortByPriority(merged));
+                    cachedTodayMerged = sorted;
+                    cachedTodayLunarId = active.id();
+                    cachedTodayY = year;
+                    cachedTodayM = month;
+                    cachedTodayD = day;
+                    cachedTodayMarkersRev = rev;
+                    return sorted;
                 }
             }
         }
-        return sortByPriority(base);
+        return base;
     }
 
     /**

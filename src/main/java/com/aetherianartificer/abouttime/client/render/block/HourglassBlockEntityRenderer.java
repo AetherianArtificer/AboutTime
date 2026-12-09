@@ -36,7 +36,43 @@ public class HourglassBlockEntityRenderer implements BlockEntityRenderer<Hourgla
     private static final ResourceLocation REDSTONE_SPRITE =
             DataPackLang.rl("minecraft", "block/redstone_block");
 
+    private static volatile TextureAtlasSprite cachedDefaultSandSprite;
+    private static volatile TextureAtlasSprite cachedDoneSandSprite;
+    private static volatile TextureAtlasSprite cachedRedstoneSprite;
+
     public HourglassBlockEntityRenderer(BlockEntityRendererProvider.Context ctx) {}
+
+    public static void clearSpriteCache() {
+        cachedDefaultSandSprite = null;
+        cachedDoneSandSprite = null;
+        cachedRedstoneSprite = null;
+    }
+
+    private static TextureAtlasSprite defaultSandSprite(boolean powered) {
+        if (powered) {
+            TextureAtlasSprite s = cachedDoneSandSprite;
+            if (s == null) {
+                s = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(DONE_SAND_SPRITE);
+                cachedDoneSandSprite = s;
+            }
+            return s;
+        }
+        TextureAtlasSprite s = cachedDefaultSandSprite;
+        if (s == null) {
+            s = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(DEFAULT_SAND_SPRITE);
+            cachedDefaultSandSprite = s;
+        }
+        return s;
+    }
+
+    private static TextureAtlasSprite redstoneSprite() {
+        TextureAtlasSprite s = cachedRedstoneSprite;
+        if (s == null) {
+            s = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(REDSTONE_SPRITE);
+            cachedRedstoneSprite = s;
+        }
+        return s;
+    }
 
     @Override
     public void render(HourglassBlockEntity be, float partialTick, PoseStack poseStack,
@@ -78,10 +114,18 @@ public class HourglassBlockEntityRenderer implements BlockEntityRenderer<Hourgla
     private static void renderSand(PoseStack poseStack, MultiBufferSource buffers, HourglassStyle style,
                                    float progress, boolean running, boolean powered, float time, float flipSettle,
                                    int packedLight, int packedOverlay) {
-        ResolvedSand sand = resolveSand(style, powered);
+        TextureAtlasSprite sandSprite;
+        int tint;
+        if (style.isDefaultSand()) {
+            sandSprite = defaultSandSprite(powered);
+            tint = -1;
+        } else {
+            CalendarFrameTextures.ResolvedTexture tex = CalendarFrameTextures.resolve(style.sand());
+            sandSprite = tex.sprite();
+            tint = tex.tintRgb();
+        }
         int light = powered ? LightTexture.FULL_BRIGHT : packedLight;
 
-        int tint = sand.tintRgb;
         float r = tint != -1 ? ((tint >>> 16) & 0xFF) / 255f : 1f;
         float g = tint != -1 ? ((tint >>> 8) & 0xFF) / 255f : 1f;
         float b = tint != -1 ? (tint & 0xFF) / 255f : 1f;
@@ -106,7 +150,7 @@ public class HourglassBlockEntityRenderer implements BlockEntityRenderer<Hourgla
             float baseY = 7.56f + flipSettle;
             float funnelH = Math.min(totalH, 0.95f);
             float funnelHalfW = Mth.lerp(Mth.clamp(topFrac * 3.0f, 0f, 1f), 0.55f, 1.55f);
-            drawBox(vc, pose, sand.sprite,
+            drawBox(vc, pose, sandSprite,
                     8f - funnelHalfW, baseY, 8f - funnelHalfW,
                     8f + funnelHalfW, baseY + funnelH, 8f + funnelHalfW,
                     r, g, b, 0f, light, packedOverlay);
@@ -114,7 +158,7 @@ public class HourglassBlockEntityRenderer implements BlockEntityRenderer<Hourgla
             if (totalH > 0.72f) {
                 float upperH = totalH - 0.65f;
                 float upperHalfW = Mth.lerp(Mth.clamp((topFrac - 0.14f) * 2.2f, 0f, 1f), 1.45f, 2.02f);
-                drawBox(vc, pose, sand.sprite,
+                drawBox(vc, pose, sandSprite,
                         8f - upperHalfW, baseY + 0.65f, 8f - upperHalfW,
                         8f + upperHalfW, baseY + 0.65f + upperH, 8f + upperHalfW,
                         r, g, b, 0f, light, packedOverlay);
@@ -122,7 +166,7 @@ public class HourglassBlockEntityRenderer implements BlockEntityRenderer<Hourgla
                 // Subtle darkened funnel dimple on top center while draining
                 if (running && upperHalfW > 1.3f) {
                     float dimpleY = baseY + 0.65f + upperH + 0.015f;
-                    drawTopQuad(vc, pose, sand.sprite,
+                    drawTopQuad(vc, pose, sandSprite,
                             7.25f, dimpleY, 7.25f, 8.75f, 8.75f,
                             r * 0.78f, g * 0.78f, b * 0.78f, light, packedOverlay);
                 }
@@ -135,7 +179,7 @@ public class HourglassBlockEntityRenderer implements BlockEntityRenderer<Hourgla
             float yBase = 1.58f;
             float tier1H = Math.min(2.25f, botFrac * 2.55f);
             float tier1HalfW = Mth.lerp(Mth.clamp(botFrac * 1.45f, 0f, 1f), 0.85f, 2.02f);
-            drawBox(vc, pose, sand.sprite,
+            drawBox(vc, pose, sandSprite,
                     8f - tier1HalfW, yBase, 8f - tier1HalfW,
                     8f + tier1HalfW, yBase + tier1H, 8f + tier1HalfW,
                     r, g, b, 0f, light, packedOverlay);
@@ -146,7 +190,7 @@ public class HourglassBlockEntityRenderer implements BlockEntityRenderer<Hourgla
                 float tier2Top = yBase + 0.45f + t2 * 2.85f;
                 float tier2HalfW = Mth.lerp(t2, 0.70f, 1.52f);
                 if (tier2Top > moundTopY) {
-                    drawBox(vc, pose, sand.sprite,
+                    drawBox(vc, pose, sandSprite,
                             8f - tier2HalfW, moundTopY - 0.15f, 8f - tier2HalfW,
                             8f + tier2HalfW, tier2Top, 8f + tier2HalfW,
                             r, g, b, 0f, light, packedOverlay);
@@ -159,7 +203,7 @@ public class HourglassBlockEntityRenderer implements BlockEntityRenderer<Hourgla
                 float tier3Top = yBase + 0.70f + t3 * 3.30f;
                 float tier3HalfW = Mth.lerp(t3, 0.48f, 0.92f);
                 if (tier3Top > moundTopY) {
-                    drawBox(vc, pose, sand.sprite,
+                    drawBox(vc, pose, sandSprite,
                             8f - tier3HalfW, moundTopY - 0.12f, 8f - tier3HalfW,
                             8f + tier3HalfW, tier3Top, 8f + tier3HalfW,
                             r, g, b, 0f, light, packedOverlay);
@@ -175,7 +219,7 @@ public class HourglassBlockEntityRenderer implements BlockEntityRenderer<Hourgla
             if (streamTop > streamBot) {
                 float scrollV = (time * 0.16f) % 1.0f;
                 float streamHalfW = 0.27f;
-                drawBox(vc, pose, sand.sprite,
+                drawBox(vc, pose, sandSprite,
                         8f - streamHalfW, streamBot, 8f - streamHalfW,
                         8f + streamHalfW, streamTop, 8f + streamHalfW,
                         r, g, b, scrollV, light, packedOverlay);
@@ -191,7 +235,7 @@ public class HourglassBlockEntityRenderer implements BlockEntityRenderer<Hourgla
                         float gx = 8f + Mth.cos(angle) * spread;
                         float gz = 8f + Mth.sin(angle) * spread;
                         float s = 0.20f;
-                        drawBox(vc, pose, sand.sprite,
+                        drawBox(vc, pose, sandSprite,
                                 gx - s, gy - s, gz - s,
                                 gx + s, gy + s, gz + s,
                                 r * 1.05f, g * 1.05f, b * 1.05f, 0f, light, packedOverlay);
@@ -207,9 +251,7 @@ public class HourglassBlockEntityRenderer implements BlockEntityRenderer<Hourgla
      */
     private static void renderCounterIndicator(PoseStack poseStack, MultiBufferSource buffers,
                                                int flipCount, int packedLight, int packedOverlay) {
-        TextureAtlasSprite sprite = Minecraft.getInstance()
-                .getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
-                .apply(REDSTONE_SPRITE);
+        TextureAtlasSprite sprite = redstoneSprite();
         VertexConsumer vc = buffers.getBuffer(RenderType.entitySolid(InventoryMenu.BLOCK_ATLAS));
         PoseStack.Pose pose = poseStack.last();
 
@@ -230,20 +272,6 @@ public class HourglassBlockEntityRenderer implements BlockEntityRenderer<Hourgla
         // East & West base collar strips
         drawBox(vc, pose, sprite, 3.94f, y0, x0, 4.02f, y1, x1, r, g, b, 0f, light, packedOverlay);
         drawBox(vc, pose, sprite, 11.98f, y0, x0, 12.06f, y1, x1, r, g, b, 0f, light, packedOverlay);
-    }
-
-    private record ResolvedSand(TextureAtlasSprite sprite, int tintRgb) {}
-
-    private static ResolvedSand resolveSand(HourglassStyle style, boolean powered) {
-        if (style.isDefaultSand()) {
-            ResourceLocation id = powered ? DONE_SAND_SPRITE : DEFAULT_SAND_SPRITE;
-            TextureAtlasSprite sprite = Minecraft.getInstance()
-                    .getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
-                    .apply(id);
-            return new ResolvedSand(sprite, -1);
-        }
-        CalendarFrameTextures.ResolvedTexture tex = CalendarFrameTextures.resolve(style.sand());
-        return new ResolvedSand(tex.sprite(), tex.tintRgb());
     }
 
     private static void drawBox(VertexConsumer vc, PoseStack.Pose pose, TextureAtlasSprite sprite,

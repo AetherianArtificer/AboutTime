@@ -129,9 +129,17 @@ public final class MoonCompatBridge {
             return out;
         }
 
+        private static volatile boolean probed = false;
+        private static volatile Method forecastDataMethod;
+        private static volatile Method eventForDayMethod;
+
         private static Object fetchEventForDay(Object forecastData, long mcDay) {
             try {
-                Method m = forecastData.getClass().getMethod("getLunarEventForDay", long.class);
+                Method m = eventForDayMethod;
+                if (m == null) {
+                    m = forecastData.getClass().getMethod("getLunarEventForDay", long.class);
+                    eventForDayMethod = m;
+                }
                 Object holder = m.invoke(forecastData, mcDay);
                 return unwrapHolderValue(holder);
             } catch (Throwable ignored) {
@@ -140,16 +148,29 @@ public final class MoonCompatBridge {
         }
 
         private static Object fetchForecastData(Level level) {
-            for (String clsName : ENTRY_CLASSES) {
-                try {
-                    Class<?> cls = Class.forName(clsName);
-                    Method m = cls.getMethod("lunarForecastWorldData", Level.class);
-                    Object opt = m.invoke(null, level);
-                    if (opt instanceof Optional<?> o) return o.orElse(null);
-                    return opt;
-                } catch (Throwable ignored) {}
+            if (!probed) {
+                synchronized (EnhancedCelestialsProvider.class) {
+                    if (!probed) {
+                        for (String clsName : ENTRY_CLASSES) {
+                            try {
+                                Class<?> cls = Class.forName(clsName);
+                                forecastDataMethod = cls.getMethod("lunarForecastWorldData", Level.class);
+                                break;
+                            } catch (Throwable ignored) {}
+                        }
+                        probed = true;
+                    }
+                }
             }
-            return null;
+            Method m = forecastDataMethod;
+            if (m == null) return null;
+            try {
+                Object opt = m.invoke(null, level);
+                if (opt instanceof Optional<?> o) return o.orElse(null);
+                return opt;
+            } catch (Throwable ignored) {
+                return null;
+            }
         }
     }
 
@@ -221,6 +242,10 @@ public final class MoonCompatBridge {
             return out;
         }
 
+        private static volatile boolean probed = false;
+        private static volatile Method forecastDataMethod;
+        private static volatile Method scheduledByDayMethod;
+
         private static Map<Long, Object> collectScheduledByDay(Object forecastData, long currentMcDay) {
             Map<Long, Object> byMcDay = new LinkedHashMap<>();
 
@@ -243,7 +268,11 @@ public final class MoonCompatBridge {
                 if (ecYearObj instanceof Number yrNum) {
                     long curYear = yrNum.longValue();
                     try {
-                        Method byDayMethod = forecastData.getClass().getMethod("scheduledEventsByDay", long.class);
+                        Method byDayMethod = scheduledByDayMethod;
+                        if (byDayMethod == null) {
+                            byDayMethod = forecastData.getClass().getMethod("scheduledEventsByDay", long.class);
+                            scheduledByDayMethod = byDayMethod;
+                        }
                         for (long y = curYear; y <= curYear + 2L; y++) {
                             Object mapObj = byDayMethod.invoke(forecastData, y);
                             if (mapObj instanceof Map<?, ?> map) {
@@ -264,9 +293,20 @@ public final class MoonCompatBridge {
         }
 
         private static Object fetchForecastData(Level level) {
+            if (!probed) {
+                synchronized (EnhancedCelestials2Provider.class) {
+                    if (!probed) {
+                        try {
+                            Class<?> cls = Class.forName(ENTRY_CLASS);
+                            forecastDataMethod = cls.getMethod("lunarForecastWorldData", Level.class);
+                        } catch (Throwable ignored) {}
+                        probed = true;
+                    }
+                }
+            }
+            Method m = forecastDataMethod;
+            if (m == null) return null;
             try {
-                Class<?> cls = Class.forName(ENTRY_CLASS);
-                Method m = cls.getMethod("lunarForecastWorldData", Level.class);
                 Object opt = m.invoke(null, level);
                 if (opt instanceof Optional<?> o) return o.orElse(null);
                 return opt;
@@ -331,33 +371,61 @@ public final class MoonCompatBridge {
                 "draylar.crimsonmoon.CrimsonMoon",
                 "lumien.bloodmoon.server.BloodmoonHandler"
         };
+        private static volatile boolean probed = false;
+        private static volatile Method activeMethod;
 
         @Override
         public Optional<LunarEvent> activeEvent(Level level) {
-            for (String clsName : PROBE_CLASSES) {
-                try {
-                    Class<?> cls = Class.forName(clsName);
-                    for (String method : new String[]{"isBloodmoonActive", "isCrimsonMoon", "isBloodMoon"}) {
-                        try {
-                            Method m = cls.getMethod(method, Level.class);
-                            if (Boolean.TRUE.equals(m.invoke(null, level))) {
-                                return Optional.of(toLunarEvent("blood_moon"));
-                            }
-                        } catch (NoSuchMethodException ignored) {}
+            if (!probed) {
+                synchronized (GenericBloodMoonProvider.class) {
+                    if (!probed) {
+                        outer:
+                        for (String clsName : PROBE_CLASSES) {
+                            try {
+                                Class<?> cls = Class.forName(clsName);
+                                for (String method : new String[]{"isBloodmoonActive", "isCrimsonMoon", "isBloodMoon"}) {
+                                    try {
+                                        activeMethod = cls.getMethod(method, Level.class);
+                                        break outer;
+                                    } catch (NoSuchMethodException ignored) {}
+                                }
+                            } catch (Throwable ignored) {}
+                        }
+                        probed = true;
                     }
-                } catch (Throwable ignored) {}
+                }
             }
+            Method m = activeMethod;
+            if (m == null) return Optional.empty();
+            try {
+                if (Boolean.TRUE.equals(m.invoke(null, level))) {
+                    return Optional.of(toLunarEvent("blood_moon"));
+                }
+            } catch (Throwable ignored) {}
             return Optional.empty();
         }
     }
 
+    private record MethodKey(Class<?> owner, String name) {}
+    private static final java.util.concurrent.ConcurrentHashMap<MethodKey, Optional<Method>> NO_ARG_METHODS =
+            new java.util.concurrent.ConcurrentHashMap<>();
+
     private static Object invokeAny(Object target, String... names) {
         if (target == null) return null;
+        Class<?> cls = target.getClass();
         for (String name : names) {
-            try {
-                Method m = target.getClass().getMethod(name);
-                return m.invoke(target);
-            } catch (Throwable ignored) {}
+            Optional<Method> opt = NO_ARG_METHODS.computeIfAbsent(new MethodKey(cls, name), k -> {
+                try {
+                    return Optional.of(k.owner.getMethod(k.name));
+                } catch (Throwable ignored) {
+                    return Optional.empty();
+                }
+            });
+            if (opt.isPresent()) {
+                try {
+                    return opt.get().invoke(target);
+                } catch (Throwable ignored) {}
+            }
         }
         return null;
     }
