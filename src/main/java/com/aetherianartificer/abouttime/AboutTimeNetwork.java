@@ -9,6 +9,9 @@ import com.aetherianartificer.abouttime.calendar.CalendarStickerSyncPayload;
 import com.aetherianartificer.abouttime.calendar.CalendarSyncPayload;
 import com.aetherianartificer.abouttime.events.CalendarMarkersClientStore;
 import com.aetherianartificer.abouttime.events.CalendarMarkersSyncPayload;
+import com.aetherianartificer.abouttime.shift.ShiftBoardActionC2SPayload;
+import com.aetherianartificer.abouttime.shift.ShiftBoardPayload;
+import com.aetherianartificer.abouttime.shift.ShiftBoardServer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.network.NetworkDirection;
@@ -65,6 +68,25 @@ public final class AboutTimeNetwork {
                         if (sp != null && CalendarStickerServer.apply(sp, msg)) {
                             AboutTime.broadcastStickersSync(sp.getServer());
                         }
+                    });
+                    ctx.setPacketHandled(true);
+                }, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+
+        CHANNEL.registerMessage(nextId++, ShiftBoardPayload.class,
+                ShiftBoardPayload::write, ShiftBoardPayload::read,
+                (msg, ctxSup) -> {
+                    var ctx = ctxSup.get();
+                    ctx.enqueueWork(() -> com.aetherianartificer.abouttime.client.gui.shift.ShiftBoardScreen.receive(msg));
+                    ctx.setPacketHandled(true);
+                }, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+
+        CHANNEL.registerMessage(nextId++, ShiftBoardActionC2SPayload.class,
+                ShiftBoardActionC2SPayload::write, ShiftBoardActionC2SPayload::read,
+                (msg, ctxSup) -> {
+                    var ctx = ctxSup.get();
+                    ctx.enqueueWork(() -> {
+                        ServerPlayer sp = ctx.getSender();
+                        if (sp != null) ShiftBoardServer.handle(sp, msg);
                     });
                     ctx.setPacketHandled(true);
                 }, Optional.of(NetworkDirection.PLAY_TO_SERVER));

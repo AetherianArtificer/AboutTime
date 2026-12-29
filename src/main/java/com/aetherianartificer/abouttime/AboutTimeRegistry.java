@@ -10,6 +10,7 @@ import com.aetherianartificer.abouttime.block.DateDetectorBlockEntity;
 import com.aetherianartificer.abouttime.block.HourglassBlock;
 import com.aetherianartificer.abouttime.block.HourglassBlockEntity;
 import com.aetherianartificer.abouttime.block.HourglassStyle;
+import com.aetherianartificer.abouttime.block.ShiftBoardBlock;
 import com.aetherianartificer.abouttime.data.DataPackLang;
 import com.aetherianartificer.abouttime.item.CalendarBlockItem;
 import com.aetherianartificer.abouttime.item.HourglassBlockItem;
@@ -30,6 +31,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 
 import java.util.function.Supplier;
 //? if neoforge {
@@ -40,10 +42,14 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 //?} else if forge {
-/*import net.minecraftforge.eventbus.api.IEventBus;
+/*import net.minecraft.core.Registry;
+import net.minecraft.resources.ResourceKey;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.ForgeRegistry;
 import net.minecraftforge.registries.MissingMappingsEvent;
+import net.minecraftforge.registries.RegisterEvent;
 import net.minecraftforge.registries.RegistryObject;
 *///?}
 
@@ -98,6 +104,12 @@ public final class AboutTimeRegistry {
             BLOCK_ENTITIES.register("hourglass",
                     () -> BlockEntityType.Builder.of(HourglassBlockEntity::new, HOURGLASS_BLOCK.get()).build(null));
 
+    public static final DeferredBlock<ShiftBoardBlock> SHIFT_BOARD_BLOCK = BLOCKS.register("shift_board",
+            () -> new ShiftBoardBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD).strength(1.5F, 1200.0F).sound(SoundType.WOOD).noOcclusion()
+                    .pushReaction(PushReaction.BLOCK)));
+    public static final DeferredItem<BlockItem> SHIFT_BOARD_ITEM = ITEMS.registerSimpleBlockItem("shift_board", SHIFT_BOARD_BLOCK);
+
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<CalendarFramingRecipe>> CALENDAR_FRAMING_RECIPE =
             RECIPE_SERIALIZERS.register("calendar_framing", () -> new SimpleCraftingRecipeSerializer<>(CalendarFramingRecipe::new));
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<HourglassCraftingRecipe>> HOURGLASS_CRAFTING_RECIPE =
@@ -140,6 +152,13 @@ public final class AboutTimeRegistry {
             BLOCK_ENTITIES.register("hourglass",
                     () -> BlockEntityType.Builder.of(HourglassBlockEntity::new, HOURGLASS_BLOCK.get()).build(null));
 
+    public static final RegistryObject<ShiftBoardBlock> SHIFT_BOARD_BLOCK = BLOCKS.register("shift_board",
+            () -> new ShiftBoardBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD).strength(1.5F, 1200.0F).sound(SoundType.WOOD).noOcclusion()
+                    .pushReaction(PushReaction.BLOCK)));
+    public static final RegistryObject<BlockItem> SHIFT_BOARD_ITEM = ITEMS.register("shift_board",
+            () -> new BlockItem(SHIFT_BOARD_BLOCK.get(), new Item.Properties()));
+
     public static final RegistryObject<RecipeSerializer<CalendarFramingRecipe>> CALENDAR_FRAMING_RECIPE =
             RECIPE_SERIALIZERS.register("calendar_framing", () -> new SimpleCraftingRecipeSerializer<>(CalendarFramingRecipe::new));
     public static final RegistryObject<RecipeSerializer<HourglassCraftingRecipe>> HOURGLASS_CRAFTING_RECIPE =
@@ -164,6 +183,7 @@ public final class AboutTimeRegistry {
                                         .withGoldInk(true)));
                         output.accept(POCKET_CALENDAR_ITEM.get());
                         output.accept(DATE_DETECTOR_ITEM.get());
+                        output.accept(SHIFT_BOARD_ITEM.get());
                         for (HourglassStyle preset : HourglassStyle.CREATIVE_PRESETS) {
                             output.accept(HourglassStyle.makeStack(preset));
                         }
@@ -188,7 +208,26 @@ public final class AboutTimeRegistry {
     }
 
     //? if forge {
-    /*static void onMissingMappings(MissingMappingsEvent event) {
+    /*// Recipes and loot look ids up through the registry's aliases.
+    static void onRegister(RegisterEvent event) {
+        if (hasCalendar(event.getRegistryKey()) && event.getForgeRegistry() instanceof ForgeRegistry<?> registry) {
+            registry.addAlias(LEGACY_CALENDAR_ID, DataPackLang.rl(AboutTime.MOD_ID, "calendar"));
+        }
+    }
+
+    private static boolean hasCalendar(ResourceKey<?> registry) {
+        return registry.equals(Registries.BLOCK) || registry.equals(Registries.ITEM)
+                || registry.equals(Registries.BLOCK_ENTITY_TYPE);
+    }
+
+    // The new key for Townstead's calendar, or null for any other key.
+    public static <T> ResourceKey<T> renamed(ResourceKey<T> key) {
+        if (!key.location().equals(LEGACY_CALENDAR_ID)) return null;
+        ResourceKey<Registry<T>> registry = ResourceKey.createRegistryKey(key.registry());
+        return hasCalendar(registry) ? ResourceKey.create(registry, DataPackLang.rl(AboutTime.MOD_ID, "calendar")) : null;
+    }
+
+    static void onMissingMappings(MissingMappingsEvent event) {
         for (var m : event.getAllMappings(Registries.BLOCK)) {
             if (LEGACY_CALENDAR_ID.equals(m.getKey())) m.remap(CALENDAR_BLOCK.get());
         }

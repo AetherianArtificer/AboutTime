@@ -42,7 +42,8 @@ side = "BOTH"
 [[dependencies.abouttime]]
 modId = "townstead"
 type = "incompatible"
-reason = "Townstead 0.8 already includes its own calendar. Use About Time standalone or with Townstead 0.9+."
-versionRange = "[0,0.8.999]"
+reason = "Townstead 0.8 already has its own calendar. Remove About Time, or update to Townstead 0.9 when it is out."
+# NONE, because Townstead 0.9 loads after About Time.
+versionRange = "(,0.9.0-alpha)"
 ordering = "NONE"
 side = "BOTH"

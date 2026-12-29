@@ -1,6 +1,7 @@
 package com.aetherianartificer.abouttime.api.impl.v1;
 
 import com.aetherianartificer.abouttime.api.v1.CalendarApi;
+import com.aetherianartificer.abouttime.api.v1.model.CalendarProfileDetails;
 import com.aetherianartificer.abouttime.api.v1.model.CalendarProfileSnapshot;
 import com.aetherianartificer.abouttime.api.v1.model.CalendarSnapshot;
 import com.aetherianartificer.abouttime.calendar.AboutTimeCalendar;
@@ -11,6 +12,7 @@ import com.aetherianartificer.abouttime.calendar.CalendarProfileChoices;
 import com.aetherianartificer.abouttime.calendar.CalendarStretch;
 import com.aetherianartificer.abouttime.calendar.MonthDef;
 import com.aetherianartificer.abouttime.calendar.WeekdayDef;
+import com.aetherianartificer.abouttime.calendar.WorldCalendarSavedData;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
@@ -76,6 +78,12 @@ final class CalendarApiImpl implements CalendarApi {
     }
 
     @Override
+    public long lifeTicks(MinecraftServer server) {
+        try { return server == null ? 0L : AboutTimeCalendar.lifeTicks(server); }
+        catch (Throwable t) { return 0L; }
+    }
+
+    @Override
     public long lifeEpochShift(MinecraftServer server) {
         try { return server == null ? 0L : AboutTimeCalendar.lifeEpochShift(server); }
         catch (Throwable t) { return 0L; }
@@ -110,6 +118,37 @@ final class CalendarApiImpl implements CalendarApi {
                     CalendarStretch.isStretched(p), List.copyOf(months), List.copyOf(wds));
         } catch (Throwable t) {
             return CalendarProfileSnapshot.EMPTY;
+        }
+    }
+
+    @Override
+    public boolean isReady(MinecraftServer server) {
+        try {
+            return server != null && server.overworld() != null
+                    && WorldCalendarSavedData.get(server).calendarInitialized()
+                    && AboutTimeCalendar.activeProfile(server) != null;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    @Override
+    public CalendarProfileDetails profileDetails(MinecraftServer server) {
+        try {
+            CalendarProfile p = server == null ? null : AboutTimeCalendar.activeProfile(server);
+            return p == null ? CalendarProfileDetails.EMPTY : ProfileDetailsMapper.map(p);
+        } catch (Throwable t) {
+            return CalendarProfileDetails.EMPTY;
+        }
+    }
+
+    @Override
+    public List<CalendarProfileDetails.Month> monthsForYear(MinecraftServer server, int displayYear) {
+        try {
+            CalendarProfile p = server == null ? null : AboutTimeCalendar.activeProfile(server);
+            return p == null ? List.of() : ProfileDetailsMapper.months(p.monthsForYear(displayYear));
+        } catch (Throwable t) {
+            return List.of();
         }
     }
 

@@ -1,11 +1,15 @@
 package com.aetherianartificer.abouttime.calendar;
 
+import com.aetherianartificer.abouttime.compat.ModCompat;
+import com.aetherianartificer.abouttime.compat.colony.VillagerBirthdays;
 import com.aetherianartificer.abouttime.switchboard.AboutTimeSettings;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
+
+import java.util.function.Predicate;
 
 public final class AgeableCatchup {
 
@@ -20,7 +24,7 @@ public final class AgeableCatchup {
         if (!(entity instanceof AgeableMob mob)) return;
         long currentDay = AboutTimeCalendar.lifeDay(server);
         CompoundTag nbt = mob.getPersistentData();
-        if (AboutTimeSettings.ageableCatchup()) {
+        if (AboutTimeSettings.ageableCatchup() && !isAgedElsewhere(mob)) {
             Long stored = null;
             if (nbt.contains(NBT_KEY_LAST_SEEN)) {
                 stored = nbt.getLong(NBT_KEY_LAST_SEEN);
@@ -45,7 +49,7 @@ public final class AgeableCatchup {
         for (ServerLevel level : server.getAllLevels()) {
             for (Entity entity : level.getAllEntities()) {
                 if (entity instanceof AgeableMob mob) {
-                    advanceBaby(mob, deltaTicks);
+                    if (!isAgedElsewhere(mob)) advanceBaby(mob, deltaTicks);
                     mob.getPersistentData().putLong(NBT_KEY_LAST_SEEN, currentDay);
                 }
             }
@@ -62,6 +66,15 @@ public final class AgeableCatchup {
                 }
             }
         }
+    }
+
+    private static boolean isAgedElsewhere(AgeableMob mob) {
+        return isAgedElsewhere(mob.getClass().getName(), ModCompat::isLoaded);
+    }
+
+    /** Townstead works out an MCA villager's age from its birth, so the days missed already count there. */
+    static boolean isAgedElsewhere(String className, Predicate<String> isLoaded) {
+        return VillagerBirthdays.isMcaVillager(className) && isLoaded.test("townstead");
     }
 
     private static void advanceBaby(AgeableMob mob, long deltaTicks) {

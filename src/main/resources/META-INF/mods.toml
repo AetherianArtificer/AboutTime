@@ -35,3 +35,11 @@ mandatory = true
 versionRange = "[${switchboard_version},)"
 ordering = "AFTER"
 side = "BOTH"
+
+[[dependencies.abouttime]]
+modId = "townstead"
+mandatory = false
+# Townstead 0.8 has its own calendar. NONE, because Townstead loads after About Time.
+versionRange = "[0.9.0-alpha,)"
+ordering = "NONE"
+side = "BOTH"

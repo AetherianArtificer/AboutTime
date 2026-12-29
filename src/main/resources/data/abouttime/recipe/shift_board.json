@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "WCW",
+    "S S"
+  ],
+  "key": {
+    "P": { "item": "minecraft:paper" },
+    "W": { "tag": "minecraft:planks" },
+    "C": { "item": "minecraft:clock" },
+    "S": { "item": "minecraft:stick" }
+  },
+  "result": { "id": "abouttime:shift_board", "count": 1 }
+}

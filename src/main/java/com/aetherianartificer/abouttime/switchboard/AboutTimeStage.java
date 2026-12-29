@@ -17,6 +17,7 @@ import java.util.Map;
 import static com.aetherianartificer.abouttime.switchboard.AboutTimeSettings.AGEABLE_CATCHUP;
 import static com.aetherianartificer.abouttime.switchboard.AboutTimeSettings.ANNOUNCE_HOLIDAYS;
 import static com.aetherianartificer.abouttime.switchboard.AboutTimeSettings.DAY_LENGTH_MINUTES;
+import static com.aetherianartificer.abouttime.switchboard.AboutTimeSettings.KEEPER_AWAY_DAYS;
 import static com.aetherianartificer.abouttime.switchboard.AboutTimeSettings.MOON_DISPLAY;
 import static com.aetherianartificer.abouttime.switchboard.AboutTimeSettings.MOON_OFF;
 import static com.aetherianartificer.abouttime.switchboard.AboutTimeSettings.MOON_PHASES_AND_FORECASTS;
@@ -75,7 +76,8 @@ public final class AboutTimeStage {
                         Element.cycle(PROFILE),
                         Element.toggle(SEASONS),
                         Element.toggle(ANNOUNCE_HOLIDAYS),
-                        Element.toggle(VILLAGER_BIRTHDAYS).when(TOWNSTEAD)))
+                        Element.toggle(VILLAGER_BIRTHDAYS).when(TOWNSTEAD),
+                        Element.field(KEEPER_AWAY_DAYS)))
                 .tab(Page.of("time", "abouttime.switchboard.time",
                         Element.text("abouttime.switchboard.time.external_mod").when(TIME_MOD),
                         Element.slider(DAY_LENGTH_MINUTES).when(NO_TIME_MOD),

@@ -92,7 +92,7 @@ public final class CalendarMarkers {
         int daysInMonth = yearMonths.get(monthIndex - 1).days();
         long firstDayWorld = AboutTimeCalendar.worldDayForDate(server, year, monthIndex, 1);
         int dpw = Math.max(1, profile.daysPerWeek());
-        int weekdayOffset = LeapEngine.weekdayOffset(profile, AboutTimeCalendar.epochYearOffset(server));
+        int weekdayOffset = AboutTimeCalendar.weekdayOffset(server, profile, AboutTimeCalendar.epochYearOffset(server));
         ResourceLocation activeCanon = CalendarCompat.canonicalize(profile.id());
 
         List<CalendarMarker> out = new ArrayList<>();

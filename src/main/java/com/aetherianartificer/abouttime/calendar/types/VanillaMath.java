@@ -1,6 +1,7 @@
 package com.aetherianartificer.abouttime.calendar.types;
 
 import com.aetherianartificer.abouttime.AboutTime;
+import com.aetherianartificer.abouttime.calendar.AboutTimeCalendar;
 import com.aetherianartificer.abouttime.calendar.CalendarDate;
 import com.aetherianartificer.abouttime.calendar.CalendarProfile;
 import com.aetherianartificer.abouttime.calendar.CalendarStretch;
@@ -26,7 +27,7 @@ public class VanillaMath implements CalendarType {
         long day = worldDay + CalendarStretch.shift(server, profile);
         LeapEngine.Split split = LeapEngine.splitWorldDay(profile.months(), profile.leapRules(),
                 day, epochYearOffset);
-        int weekdayOffset = LeapEngine.weekdayOffset(profile, epochYearOffset);
+        int weekdayOffset = AboutTimeCalendar.weekdayOffset(server, profile, epochYearOffset);
         int dayOfWeek = (int) Math.floorMod(worldDay + weekdayOffset, (long) dpw);
         Season season = server != null
                 && worldDay == WorldCalendarSavedData.get(server).worldDayCounter()

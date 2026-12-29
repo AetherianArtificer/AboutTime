@@ -259,6 +259,28 @@ public class CalendarBlock extends Block implements SimpleWaterloggedBlock, Enti
         return true;
     }
 
+    // Minecraft skips a block's own click while a sneaking player holds an item.
+    //? if neoforge {
+    public static void onRightClickBlock(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock event) {
+        if (restyles(event.getLevel(), event.getPos(), event.getEntity(), event.getItemStack())) {
+            event.setUseBlock(net.neoforged.neoforge.common.util.TriState.TRUE);
+        }
+    }
+    //?} else if forge {
+    /*public static void onRightClickBlock(net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickBlock event) {
+        if (restyles(event.getLevel(), event.getPos(), event.getEntity(), event.getItemStack())) {
+            event.setUseBlock(net.minecraftforge.eventbus.api.Event.Result.ALLOW);
+        }
+    }
+    *///?}
+
+    private static boolean restyles(Level level, BlockPos pos, Player player, ItemStack held) {
+        return player.isShiftKeyDown() && !held.isEmpty()
+                && level.getBlockState(pos).getBlock() instanceof CalendarBlock
+                && level.getBlockEntity(pos) instanceof CalendarBlockEntity cbe
+                && CalendarFrames.applyMaterial(cbe.style(), held, true).isPresent();
+    }
+
     private boolean tryCustomizeInWorld(Level level, BlockPos pos, Player player, ItemStack held) {
         if (!player.isShiftKeyDown() || held.isEmpty()) return false;
         if (!(level.getBlockEntity(pos) instanceof CalendarBlockEntity cbe)) return false;

@@ -4,6 +4,7 @@
   "package": "com.aetherianartificer.abouttime.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "LegacyCalendarTagMixin",
     "compat.timekeeper.TimekeeperQueryProcMixin",
     "compat.timekeeper.TimekeeperReturnTimeMixin"
   ],

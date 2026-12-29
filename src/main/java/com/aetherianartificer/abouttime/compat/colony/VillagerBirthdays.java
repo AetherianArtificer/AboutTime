@@ -89,13 +89,14 @@ public final class VillagerBirthdays {
 
     private static boolean isEligibleCitizen(Entity entity) {
         if (entity == null) return false;
-        String cls = entity.getClass().getName();
         // Defer MCA villagers to Townstead when installed so its life-stage system stays authoritative.
-        if (ModCompat.isLoaded("townstead") && (cls.contains(".mca.") || cls.startsWith("net.conczin.mca.") || cls.startsWith("forge.net.conczin.mca."))) {
-            return false;
-        }
+        if (ModCompat.isLoaded("townstead") && isMcaVillager(entity.getClass().getName())) return false;
         if (entity instanceof AbstractVillager) return true;
         return isColonyNpc(entity);
+    }
+
+    public static boolean isMcaVillager(String className) {
+        return className.contains(".mca.");
     }
 
     private static boolean isColonyNpc(Entity entity) {

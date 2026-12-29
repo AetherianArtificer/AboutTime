@@ -17,11 +17,11 @@ public final class DynamicProfileSources {
         if (source != null) SOURCES.addIfAbsent(source);
     }
 
-    public static Optional<CalendarProfile> tryBuild(ResourceLocation id) {
+    public static Optional<CalendarProfile> tryBuild(ResourceLocation id, boolean townsteadLayout) {
         if (id == null) return Optional.empty();
         for (DynamicProfileSource source : SOURCES) {
             try {
-                Optional<CalendarProfile> result = source.tryBuild(id);
+                Optional<CalendarProfile> result = source.tryBuild(id, townsteadLayout);
                 if (result != null && result.isPresent()) return result;
             } catch (Throwable ignored) {
             }

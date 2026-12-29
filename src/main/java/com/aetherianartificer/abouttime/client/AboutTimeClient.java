@@ -56,7 +56,7 @@ public final class AboutTimeClient {
     private AboutTimeClient() {}
 
     //? if neoforge {
-    @EventBusSubscriber(modid = AboutTime.MOD_ID, value = Dist.CLIENT)
+    @EventBusSubscriber(modid = AboutTime.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
     //?} else if forge {
     /*@Mod.EventBusSubscriber(modid = AboutTime.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
     *///?}

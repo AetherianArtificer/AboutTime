@@ -37,14 +37,23 @@ public final class AboutTimeCalendar {
         return WorldCalendarSavedData.get(server).epochYearOffset();
     }
 
+    /** Weekday of world day 0. Worlds imported from Townstead start their weeks on world day 0, as Townstead did. */
+    public static int weekdayOffset(@Nullable MinecraftServer server, CalendarProfile profile, int epochYearOffset) {
+        if (server != null && WorldCalendarSavedData.get(server).townsteadLayout()) return 0;
+        return LeapEngine.weekdayOffset(profile, epochYearOffset);
+    }
+
     public static long lifeEpochShift(MinecraftServer server) {
         return WorldCalendarSavedData.get(server).lifeEpochShift();
     }
 
     // Biological/simulation day counter: excludes admin date-relabeling shifts so editing the date never ages mobs.
     public static long lifeDay(MinecraftServer server) {
-        WorldCalendarSavedData data = WorldCalendarSavedData.get(server);
-        return data.worldDayCounter() - data.lifeEpochShift();
+        return WorldCalendarSavedData.get(server).lifeDay();
+    }
+
+    public static long lifeTicks(MinecraftServer server) {
+        return WorldCalendarSavedData.get(server).lifeTicks(server.overworld().getDayTime());
     }
 
     public static long worldDayForDate(MinecraftServer server, int displayYear, int month, int day) {
@@ -80,10 +89,7 @@ public final class AboutTimeCalendar {
 
     public static void setWorldDay(MinecraftServer server, long worldDay) {
         WorldCalendarSavedData data = WorldCalendarSavedData.get(server);
-        // Absorb counter delta into lifeEpochShift so relabeling never advances biological age.
-        long delta = worldDay - data.worldDayCounter();
-        data.setLifeEpochShift(data.lifeEpochShift() + delta);
-        data.setWorldDayCounter(worldDay);
+        data.relabelWorldDay(worldDay);
         onCalendarChanged(server, CalendarChangedEvent.ChangeKind.DATE_RELABELED);
     }
 
@@ -108,8 +114,7 @@ public final class AboutTimeCalendar {
         long newCounter = counter + (targetDayOfYear - curDayOfYear);
 
         data.setEpochYearOffset(newOffset);
-        data.setLifeEpochShift(data.lifeEpochShift() + (newCounter - counter));
-        data.setWorldDayCounter(newCounter);
+        data.relabelWorldDay(newCounter);
         onCalendarChanged(server, CalendarChangedEvent.ChangeKind.DATE_RELABELED);
         return type.compute(server, profile, newCounter, newOffset);
     }
@@ -158,6 +163,9 @@ public final class AboutTimeCalendar {
     }
 
     private static void onCalendarChanged(MinecraftServer server, CalendarChangedEvent.ChangeKind kind) {
+        if (kind == CalendarChangedEvent.ChangeKind.DATE_RELABELED || kind == CalendarChangedEvent.ChangeKind.EPOCH) {
+            WorldCalendarSavedData.get(server).cancelLegacyImport();
+        }
         AboutTime.broadcastCalendarSync(server);
         AboutTime.broadcastMarkersSync(server);
         AboutTimeEvents.fireCalendarChanged(server, kind);
@@ -173,33 +181,38 @@ public final class AboutTimeCalendar {
         WorldCalendarSavedData data = WorldCalendarSavedData.get(server);
         ResourceLocation override = data.activeProfileOverride();
         if (override != null) {
-            CalendarProfile p = resolveProfileById(override);
+            CalendarProfile p = resolveProfileById(override, data.townsteadLayout());
             if (p != null) return p;
         }
         String configChoice = AboutTimeSettings.calendarProfile();
         if (configChoice != null && !configChoice.isBlank() && !configChoice.equalsIgnoreCase("auto")) {
             ResourceLocation parsed = DataPackLang.parseId(configChoice);
             if (parsed != null) {
-                CalendarProfile p = resolveProfileById(parsed);
+                CalendarProfile p = resolveProfileById(parsed, data.townsteadLayout());
                 if (p != null) return p;
             }
         }
         ResourceLocation autoId = CalendarCompat.resolveAutoId();
-        CalendarProfile resolved = resolveProfileById(autoId);
+        CalendarProfile resolved = resolveProfileById(autoId, data.townsteadLayout());
         if (resolved != null) return resolved;
         return CalendarProfileRegistry.byId(CalendarCompat.vanillaId());
     }
 
     @Nullable
     public static CalendarProfile resolveProfileById(ResourceLocation id) {
+        return resolveProfileById(id, false);
+    }
+
+    @Nullable
+    private static CalendarProfile resolveProfileById(ResourceLocation id, boolean townsteadLayout) {
         if (id == null) return null;
-        CalendarProfile dynamic = DynamicProfileSources.tryBuild(id).orElse(null);
+        CalendarProfile dynamic = DynamicProfileSources.tryBuild(id, townsteadLayout).orElse(null);
         if (dynamic != null) return dynamic;
         CalendarProfile direct = CalendarProfileRegistry.byId(id);
         if (direct != null) return direct;
         ResourceLocation canon = CalendarCompat.canonicalize(id);
         if (canon != null && !canon.equals(id)) {
-            dynamic = DynamicProfileSources.tryBuild(canon).orElse(null);
+            dynamic = DynamicProfileSources.tryBuild(canon, townsteadLayout).orElse(null);
             if (dynamic != null) return dynamic;
             return CalendarProfileRegistry.byId(canon);
         }

@@ -48,7 +48,7 @@ public final class WorldCalendarTicker {
 
         long elapsedDays = Math.max(0L, current / TICKS_PER_DAY);
         if (elapsedDays > 0L && data.worldDayCounter() == 0L) {
-            data.setWorldDayCounter(elapsedDays);
+            data.relabelWorldDay(elapsedDays);
             AboutTime.LOGGER.info("[Calendar] Seeded worldDayCounter to {} from existing dayTime", elapsedDays);
         }
         return current;
@@ -80,7 +80,7 @@ public final class WorldCalendarTicker {
 
         long newDayTime = (long) dayOfYear * TICKS_PER_DAY + timeOfDay;
         overworld.setDayTime(newDayTime);
-        data.setWorldDayCounter(dayOfYear);
+        data.relabelWorldDay(dayOfYear);
         data.setEpochYearOffset(year);
         if (data.hasLastSample()) data.advance(newDayTime, 0L, 0);
 
@@ -154,6 +154,8 @@ public final class WorldCalendarTicker {
             AboutTime.broadcastCalendarSync(server);
             AboutTime.broadcastMarkersSync(server);
         }
+
+        data.lifeTicks(current);
 
         if (!data.realClockCatchupApplied()) {
             data.markRealClockCatchupApplied();

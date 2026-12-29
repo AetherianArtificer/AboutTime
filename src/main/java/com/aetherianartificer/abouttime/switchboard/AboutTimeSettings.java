@@ -76,6 +76,9 @@ public final class AboutTimeSettings {
     public static final SettingKey<String> MOON_DISPLAY = SettingKey.backedBy("abouttime:time.moon_display",
             SettingType.choice(MOON_DISPLAY_MODES), AboutTimeConfig.MOON_DISPLAY::get);
 
+    public static final SettingKey<Integer> KEEPER_AWAY_DAYS = SettingKey.backedBy("abouttime:shifts.keeper_away_days",
+            SettingType.integer(0, 365), AboutTimeConfig.KEEPER_AWAY_DAYS::get);
+
     /** Shared with Townstead and Bit of a Mess: when off, About Time reports no season. */
     public static final SettingKey<Boolean> SEASONS = SettingKey.shared("seasons", SettingType.bool(), true);
 
@@ -182,6 +185,7 @@ public final class AboutTimeSettings {
     public static boolean ageableCatchup() { return bool(AGEABLE_CATCHUP, true); }
     public static boolean villagerBirthdays() { return ModCompat.isLoaded("townstead") && bool(VILLAGER_BIRTHDAYS, true); }
     public static boolean announceHolidays() { return bool(ANNOUNCE_HOLIDAYS, true); }
+    public static int keeperAwayDays() { return integer(KEEPER_AWAY_DAYS, 14); }
     public static boolean seasons() { return bool(SEASONS, true); }
 
     public static String moonDisplay() {

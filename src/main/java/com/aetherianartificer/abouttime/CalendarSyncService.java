@@ -116,11 +116,11 @@ public final class CalendarSyncService {
     }
 
     //? if neoforge {
-    private static void send(ServerPlayer player, CustomPacketPayload payload) {
+    public static void send(ServerPlayer player, CustomPacketPayload payload) {
         PacketDistributor.sendToPlayer(player, payload);
     }
     //?} else if forge {
-    /*private static void send(ServerPlayer player, Object payload) {
+    /*public static void send(ServerPlayer player, Object payload) {
         AboutTimeNetwork.sendToPlayer(player, payload);
     }
     *///?}

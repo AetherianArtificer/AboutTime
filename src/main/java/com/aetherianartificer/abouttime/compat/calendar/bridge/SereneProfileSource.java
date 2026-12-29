@@ -48,12 +48,18 @@ public final class SereneProfileSource implements DynamicProfileSource {
 
     @Override
     public Optional<CalendarProfile> tryBuild(ResourceLocation id) {
+        return tryBuild(id, false);
+    }
+
+    @Override
+    public Optional<CalendarProfile> tryBuild(ResourceLocation id, boolean townsteadLayout) {
         ResourceLocation canon = CalendarCompat.canonicalize(id);
         if (!CalendarCompat.sereneId().equals(canon)) return Optional.empty();
         if (!ModCompat.isLoaded(CalendarCompat.SERENE_MOD_ID)) return Optional.empty();
         OptionalInt subSeasonDays = SereneBridge.configSubSeasonDays();
         if (subSeasonDays.isEmpty()) return Optional.empty();
-        return Optional.of(buildProfile(canon, subSeasonDays.getAsInt()));
+        int days = subSeasonDays.getAsInt();
+        return Optional.of(townsteadLayout ? subSeasonProfile(canon, days, 6) : buildProfile(canon, days));
     }
 
     /**
@@ -65,14 +71,7 @@ public final class SereneProfileSource implements DynamicProfileSource {
     public static CalendarProfile buildProfile(ResourceLocation canon, int rawSubDays) {
         int subDays = Math.max(1, rawSubDays);
         if (subDays >= SPLIT_SUBSEASON_THRESHOLD) {
-            List<MonthDef> months = new ArrayList<>(12);
-            for (int i = 0; i < 12; i++) {
-                months.add(new MonthDef(
-                        Component.translatableWithFallback(SUB_KEY_PREFIX + SUB_SHORT_NAMES[i], SUB_FALLBACKS[i]),
-                        subDays));
-            }
-            return new CalendarProfile(canon,
-                    Component.translatableWithFallback(NAME_KEY, "Serene Seasons"), 7, months);
+            return subSeasonProfile(canon, subDays, 7);
         }
 
         int seasonDays = subDays * 3;
@@ -93,6 +92,17 @@ public final class SereneProfileSource implements DynamicProfileSource {
         }
         return new CalendarProfile(canon,
                 Component.translatableWithFallback(NAME_KEY, "Serene Seasons"), dpw, months);
+    }
+
+    static CalendarProfile subSeasonProfile(ResourceLocation canon, int subDays, int daysPerWeek) {
+        List<MonthDef> months = new ArrayList<>(12);
+        for (int i = 0; i < 12; i++) {
+            months.add(new MonthDef(
+                    Component.translatableWithFallback(SUB_KEY_PREFIX + SUB_SHORT_NAMES[i], SUB_FALLBACKS[i]),
+                    Math.max(1, subDays)));
+        }
+        return new CalendarProfile(canon,
+                Component.translatableWithFallback(NAME_KEY, "Serene Seasons"), daysPerWeek, months);
     }
 
     private static List<CalendarMarker> collectSubSeasonMarkers(MinecraftServer server, int year, int monthIndex) {

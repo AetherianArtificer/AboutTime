@@ -20,4 +20,7 @@ public interface AboutTimeApiV1 {
     MarkersApi markers();
 
     EventsApi events();
+
+    /** Since revision 4. */
+    ShiftsApi shifts();
 }

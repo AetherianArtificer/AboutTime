@@ -31,6 +31,7 @@ public final class AboutTimeConfig {
     public static final ModConfigSpec.BooleanValue ENABLE_VILLAGER_BIRTHDAYS;
     public static final ModConfigSpec.BooleanValue ANNOUNCE_HOLIDAYS;
     public static final ModConfigSpec.ConfigValue<String> MOON_DISPLAY;
+    public static final ModConfigSpec.IntValue KEEPER_AWAY_DAYS;
 
     public static final ModConfigSpec.EnumValue<HudMode> HUD_MODE;
     public static final ModConfigSpec.EnumValue<HudPosition> HUD_POSITION;
@@ -59,6 +60,7 @@ public final class AboutTimeConfig {
     public static final ForgeConfigSpec.BooleanValue ENABLE_VILLAGER_BIRTHDAYS;
     public static final ForgeConfigSpec.BooleanValue ANNOUNCE_HOLIDAYS;
     public static final ForgeConfigSpec.ConfigValue<String> MOON_DISPLAY;
+    public static final ForgeConfigSpec.IntValue KEEPER_AWAY_DAYS;
 
     public static final ForgeConfigSpec.EnumValue<HudMode> HUD_MODE;
     public static final ForgeConfigSpec.EnumValue<HudPosition> HUD_POSITION;
@@ -124,6 +126,12 @@ public final class AboutTimeConfig {
         MOON_DISPLAY = server
                 .comment("Calendar moon display: 'phases_only' (default, no event spoilers), 'phases_and_forecasts' (also forecasts modded Blood/Harvest Moons), or 'off'.")
                 .define("moonDisplay", "phases_only");
+        server.pop();
+
+        server.push("shifts");
+        KEEPER_AWAY_DAYS = server
+                .comment("Real days a Shift Board's keeper can be away before someone else may take it over, counted only while the server runs. 0 means never.")
+                .defineInRange("keeperAwayDays", 14, 0, 365);
         server.pop();
         SERVER_SPEC = server.build();
 

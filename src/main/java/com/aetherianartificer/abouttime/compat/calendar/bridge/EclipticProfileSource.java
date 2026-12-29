@@ -51,12 +51,18 @@ public final class EclipticProfileSource implements DynamicProfileSource {
 
     @Override
     public Optional<CalendarProfile> tryBuild(ResourceLocation id) {
+        return tryBuild(id, false);
+    }
+
+    @Override
+    public Optional<CalendarProfile> tryBuild(ResourceLocation id, boolean townsteadLayout) {
         ResourceLocation canon = CalendarCompat.canonicalize(id);
         if (!CalendarCompat.eclipticId().equals(canon)) return Optional.empty();
         if (!ModCompat.isLoaded(CalendarCompat.ECLIPTIC_MOD_ID)) return Optional.empty();
         OptionalInt termLength = EclipticBridge.configTermLength();
         if (termLength.isEmpty()) return Optional.empty();
-        return Optional.of(buildProfile(canon, termLength.getAsInt()));
+        int days = termLength.getAsInt();
+        return Optional.of(townsteadLayout ? solarTermProfile(canon, days) : buildProfile(canon, days));
     }
 
     /**
@@ -68,14 +74,7 @@ public final class EclipticProfileSource implements DynamicProfileSource {
     public static CalendarProfile buildProfile(ResourceLocation canon, int rawTermDays) {
         int termDays = Math.max(1, rawTermDays);
         if (termDays >= SPLIT_TERM_THRESHOLD) {
-            List<MonthDef> months = new ArrayList<>(24);
-            for (int i = 0; i < 24; i++) {
-                months.add(new MonthDef(
-                        Component.translatableWithFallback(TERM_KEY_PREFIX + TERM_NAMES[i], TERM_FALLBACKS[i]),
-                        termDays));
-            }
-            return new CalendarProfile(canon,
-                    Component.translatableWithFallback(NAME_KEY, "Ecliptic Seasons"), 7, months);
+            return solarTermProfile(canon, termDays);
         }
 
         int seasonDays = termDays * TERMS_PER_SEASON;
@@ -89,6 +88,17 @@ public final class EclipticProfileSource implements DynamicProfileSource {
         }
         return new CalendarProfile(canon,
                 Component.translatableWithFallback(NAME_KEY, "Ecliptic Seasons"), dpw, months);
+    }
+
+    static CalendarProfile solarTermProfile(ResourceLocation canon, int termDays) {
+        List<MonthDef> months = new ArrayList<>(24);
+        for (int i = 0; i < 24; i++) {
+            months.add(new MonthDef(
+                    Component.translatableWithFallback(TERM_KEY_PREFIX + TERM_NAMES[i], TERM_FALLBACKS[i]),
+                    Math.max(1, termDays)));
+        }
+        return new CalendarProfile(canon,
+                Component.translatableWithFallback(NAME_KEY, "Ecliptic Seasons"), 7, months);
     }
 
     private static List<CalendarMarker> collectSolarTermMarkers(MinecraftServer server, int year, int monthIndex) {

@@ -15,7 +15,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
-final class CalendarTheme {
+public final class CalendarTheme {
     static final ResourceLocation MOON_PHASES = DataPackLang.rl("abouttime", "textures/gui/moon_phases.png");
     private static final ResourceLocation PAPER_PARCHMENT = DataPackLang.rl("abouttime", "textures/gui/paper_parchment.png");
     private static final ResourceLocation PAPER_LINEN = DataPackLang.rl("abouttime", "textures/gui/paper_linen.png");
@@ -31,19 +31,19 @@ final class CalendarTheme {
         activeFrameBlock = frameBlockId != null ? frameBlockId : CalendarFrames.DEFAULT_FRAME;
     }
 
-    static void setActiveStyle(@org.jetbrains.annotations.Nullable CalendarStyle style) {
+    public static void setActiveStyle(@org.jetbrains.annotations.Nullable CalendarStyle style) {
         CalendarStyle s = style != null ? style : CalendarStyle.DEFAULT;
         activeFrameBlock = s.frame();
         activePaper = s.paper();
     }
 
-    static CalendarPaper paper() {
+    public static CalendarPaper paper() {
         return activePaper;
     }
 
     static final int MAP_TEX_SIZE = 64;
     static final int MAP_FRAME = 7;
-    static final int WOOD_FRAME = 7;
+    public static final int WOOD_FRAME = 7;
     static final int INNER_PADDING = 8;
     static final int MONTH_SCALE = 2;
     static final int HEADER_H = 34;
@@ -95,7 +95,7 @@ final class CalendarTheme {
         g.disableScissor();
     }
 
-    static void drawPlankBox(GuiGraphics g, float uiScale, int x, int y, int w, int h) {
+    public static void drawPlankBox(GuiGraphics g, float uiScale, int x, int y, int w, int h) {
         tilePlank(g, uiScale, x, y, w, h);
         g.fill(x - 1, y - 1, x + w + 1, y, FRAME_SHADOW);
         g.fill(x - 1, y + h, x + w + 1, y + h + 1, FRAME_SHADOW);
@@ -117,7 +117,7 @@ final class CalendarTheme {
         };
     }
 
-    static void drawPaperSurface(GuiGraphics g, float uiScale, int x, int y, int w, int h) {
+    public static void drawPaperSurface(GuiGraphics g, float uiScale, int x, int y, int w, int h) {
         if (w <= 0 || h <= 0) return;
         ResourceLocation tex = paperTexture(activePaper);
         enableVirtualScissor(g, uiScale, x, y, x + w, y + h);
@@ -541,7 +541,7 @@ final class CalendarTheme {
         g.blit(MOON_PHASES, x, y, 8, 8, phase.ordinal() * 8f, 0f, 8, 8, 64, 8);
     }
 
-    static void drawRectBorder(GuiGraphics g, int x, int y, int w, int h, int color) {
+    public static void drawRectBorder(GuiGraphics g, int x, int y, int w, int h, int color) {
         g.fill(x, y, x + w, y + 1, color);
         g.fill(x, y + h - 1, x + w, y + h, color);
         g.fill(x, y, x + 1, y + h, color);
@@ -553,7 +553,7 @@ final class CalendarTheme {
         return y + (h - 7) / 2;
     }
 
-    static void drawParchmentButton(GuiGraphics g, Font font, int x, int y, int w, int h,
+    public static void drawParchmentButton(GuiGraphics g, Font font, int x, int y, int w, int h,
                                     String label, int mouseX, int mouseY, boolean active) {
         CalendarPaper p = activePaper;
         boolean hover = mouseX >= x && mouseX < x + w && mouseY >= y && mouseY < y + h;
@@ -664,11 +664,11 @@ final class CalendarTheme {
         g.fill(x + w - 2, y + 1, x + w - 1, y + h - 1, bot);
     }
 
-    static void drawCentered(GuiGraphics g, Font font, String text, int cx, int y, int color) {
+    public static void drawCentered(GuiGraphics g, Font font, String text, int cx, int y, int color) {
         g.drawString(font, text, cx - font.width(text) / 2, y, color, false);
     }
 
-    static void drawCentered(GuiGraphics g, Font font, Component text, int cx, int y, int color) {
+    public static void drawCentered(GuiGraphics g, Font font, Component text, int cx, int y, int color) {
         drawCentered(g, font, text.getString(), cx, y, color);
     }
 }

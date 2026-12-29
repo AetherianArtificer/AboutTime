@@ -11,12 +11,14 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.saveddata.SavedData;
 import org.jetbrains.annotations.Nullable;
 
+import java.nio.file.Path;
 import java.util.Objects;
 
 public class WorldCalendarSavedData extends SavedData {
     public static final String FILE_ID = "abouttime_world_calendar";
     public static final String LEGACY_TOWNSTEAD_FILE_ID = "townstead_world_calendar";
     public static final int DEFAULT_EPOCH_YEAR_OFFSET = 1000;
+    private static final long TICKS_PER_DAY = 24000L;
     private static final long MILLIS_PER_DAY = 86_400_000L;
 
     private long worldDayCounter = 0L;
@@ -32,6 +34,10 @@ public class WorldCalendarSavedData extends SavedData {
     private boolean hasLastRealMillis = false;
     private boolean realClockCatchupApplied = false;
     private boolean legacyMigrationChecked = false;
+    private boolean legacyMigrationTried = false;
+    private boolean townsteadLayout = false;
+    private long lifeTicks = 0L;
+    private boolean hasLifeTicks = false;
     @Nullable private String timeModeOverride = null;
     @Nullable private ResourceLocation activeProfileOverride = null;
 
@@ -46,20 +52,32 @@ public class WorldCalendarSavedData extends SavedData {
         /*WorldCalendarSavedData data = overworld.getDataStorage().computeIfAbsent(
                 WorldCalendarSavedData::load, WorldCalendarSavedData::new, FILE_ID);
         *///?}
-        if (!data.legacyMigrationChecked) {
-            data.legacyMigrationChecked = true;
-            if (!data.calendarInitialized) {
-                CompoundTag legacy = LegacyCalendarMigration.readLegacyTag(overworld, LEGACY_TOWNSTEAD_FILE_ID);
-                if (legacy != null) {
-                    data.readFields(legacy);
-                    data.activeProfileOverride = CalendarCompat.canonicalize(data.activeProfileOverride);
-                    AboutTime.LOGGER.info("[Calendar] Migrated world calendar from '{}' (worldDay={}, epoch={})",
-                            LEGACY_TOWNSTEAD_FILE_ID, data.worldDayCounter, data.epochYearOffset);
-                }
-            }
-            data.setDirty();
+        if (!data.legacyMigrationChecked && !data.legacyMigrationTried) {
+            data.importTownstead(LegacyCalendarMigration.dataFolder(server));
         }
         return data;
+    }
+
+    void importTownstead(Path dataFolder) {
+        legacyMigrationTried = true;
+        LegacyCalendarMigration.Result legacy = LegacyCalendarMigration.read(dataFolder, LEGACY_TOWNSTEAD_FILE_ID);
+        setDirty();
+        if (legacy.failed()) return;
+        legacyMigrationChecked = true;
+        if (!legacy.tag().contains("worldDay")) return;
+        long previousDay = worldDayCounter;
+        int previousEpoch = epochYearOffset;
+        readFields(legacy.tag());
+        activeProfileOverride = CalendarCompat.canonicalize(activeProfileOverride);
+        townsteadLayout = true;
+        hasLifeTicks = false;
+        AboutTime.LOGGER.info("[Calendar] Migrated world calendar from '{}': worldDay {} -> {}, epoch {} -> {}",
+                LEGACY_TOWNSTEAD_FILE_ID, previousDay, worldDayCounter, previousEpoch, epochYearOffset);
+    }
+
+    /** A date set by hand wins over an import that is still waiting for another try. */
+    void cancelLegacyImport() {
+        if (!legacyMigrationChecked) { legacyMigrationChecked = true; setDirty(); }
     }
 
     //? if >=1.21 {
@@ -69,7 +87,11 @@ public class WorldCalendarSavedData extends SavedData {
     *///?}
         WorldCalendarSavedData data = new WorldCalendarSavedData();
         data.readFields(tag);
-        data.legacyMigrationChecked = tag.getBoolean("legacyMigrationChecked") || data.calendarInitialized;
+        data.legacyMigrationChecked = tag.contains("legacyMigrationChecked")
+                ? tag.getBoolean("legacyMigrationChecked") : data.calendarInitialized;
+        data.townsteadLayout = tag.getBoolean("townsteadLayout");
+        data.hasLifeTicks = tag.contains("lifeTicks");
+        data.lifeTicks = tag.getLong("lifeTicks");
         return data;
     }
 
@@ -112,6 +134,8 @@ public class WorldCalendarSavedData extends SavedData {
         tag.putInt("sereneCycleCount", sereneCycleCount);
         tag.putInt("sereneLastDayOfYear", sereneLastDayOfYear);
         tag.putBoolean("legacyMigrationChecked", legacyMigrationChecked);
+        tag.putBoolean("townsteadLayout", townsteadLayout);
+        if (hasLifeTicks) tag.putLong("lifeTicks", lifeTicks);
         lastRealMillisAtSave = System.currentTimeMillis();
         hasLastRealMillis = true;
         tag.putLong("lastRealMillisAtSave", lastRealMillisAtSave);
@@ -128,6 +152,33 @@ public class WorldCalendarSavedData extends SavedData {
     public int epochYearOffset() { return epochYearOffset; }
     public long lifeEpochShift() { return lifeEpochShift; }
     public boolean calendarInitialized() { return calendarInitialized; }
+    /** True for worlds imported from Townstead, which keep its weekdays and season months. */
+    public boolean townsteadLayout() { return townsteadLayout; }
+    public long lifeDay() { return worldDayCounter - lifeEpochShift; }
+
+    /**
+     * Ticks that passed for living things, always within {@link #lifeDay()}. The first call starts it at the hour the
+     * calendar last saw, or at {@code dayTime} if it has not seen one yet.
+     */
+    public long lifeTicks(long dayTime) {
+        if (!hasLifeTicks) {
+            hasLifeTicks = true;
+            lifeTicks = lifeDay() * TICKS_PER_DAY + Math.floorMod(hasLastSample ? lastDayTimeSample : dayTime, TICKS_PER_DAY);
+            setDirty();
+        }
+        return lifeTicks;
+    }
+
+    /**
+     * After the clock is set back, the hour here and in the world differ until the next day starts. Until then this
+     * clock waits at the end of its day, or skips the rest of it, so that its days stay those of {@link #lifeDay()}.
+     */
+    private void passLifeTicks(long ticks) {
+        if (!hasLifeTicks) return;
+        long dayStart = lifeDay() * TICKS_PER_DAY;
+        lifeTicks = Math.max(dayStart, Math.min(dayStart + TICKS_PER_DAY - 1L, lifeTicks + ticks));
+    }
+
     public int sereneCycleCount() { return sereneCycleCount; }
     public int sereneLastDayOfYear() { return sereneLastDayOfYear; }
     @Nullable public ResourceLocation activeProfileOverride() { return activeProfileOverride; }
@@ -168,15 +219,23 @@ public class WorldCalendarSavedData extends SavedData {
         lastDayTimeSample = newSample;
         hasLastSample = true;
         subDayResidueTicks = Math.floorMod(subDayResidueTicks + deltaTicks, 24000L);
-        if (daysAdvanced != 0) { worldDayCounter += daysAdvanced; setDirty(); }
+        worldDayCounter += daysAdvanced;
+        passLifeTicks(deltaTicks);
+        setDirty();
     }
 
     public void primeSample(long sample) {
         if (!hasLastSample) { lastDayTimeSample = sample; hasLastSample = true; setDirty(); }
     }
 
-    public void setWorldDayCounter(long day) {
+    private void setWorldDayCounter(long day) {
         if (worldDayCounter != day) { worldDayCounter = day; setDirty(); }
+    }
+
+    /** Moves the date without letting any time pass for living things. */
+    public void relabelWorldDay(long day) {
+        setLifeEpochShift(lifeEpochShift + (day - worldDayCounter));
+        setWorldDayCounter(day);
     }
 
     public int applyRealClockCatchup() {
@@ -185,6 +244,7 @@ public class WorldCalendarSavedData extends SavedData {
         long days = elapsed > 0L ? elapsed / MILLIS_PER_DAY : 0L;
         if (days <= 0L) return 0;
         worldDayCounter += days;
+        passLifeTicks(days * TICKS_PER_DAY);
         lastRealMillisAtSave += days * MILLIS_PER_DAY;
         setDirty();
         return (int) Math.min(days, Integer.MAX_VALUE);

@@ -10,6 +10,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.saveddata.SavedData;
 import org.jetbrains.annotations.Nullable;
 
+import java.nio.file.Path;
 import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -24,6 +25,7 @@ public class CalendarStickerSavedData extends SavedData {
 
     private final Map<UUID, CalendarSticker> stickers = new LinkedHashMap<>();
     private boolean legacyMigrationChecked = false;
+    private boolean legacyMigrationTried = false;
 
     public CalendarStickerSavedData() {}
 
@@ -36,24 +38,26 @@ public class CalendarStickerSavedData extends SavedData {
         /*CalendarStickerSavedData data = overworld.getDataStorage().computeIfAbsent(
                 CalendarStickerSavedData::load, CalendarStickerSavedData::new, FILE_ID);
         *///?}
-        if (!data.legacyMigrationChecked) {
-            data.legacyMigrationChecked = true;
-            if (data.stickers.isEmpty()) {
-                for (String legacyId : new String[]{ LEGACY_ABOUTTIME_FILE_ID, LEGACY_TOWNSTEAD_FILE_ID }) {
-                    CompoundTag legacy = LegacyCalendarMigration.readLegacyTag(overworld, legacyId);
-                    if (legacy != null) {
-                        data.readStickers(legacy);
-                        if (!data.stickers.isEmpty()) {
-                            AboutTime.LOGGER.info("[Calendar] Migrated {} stickers from '{}'",
-                                    data.stickers.size(), legacyId);
-                            break;
-                        }
-                    }
-                }
-            }
-            data.setDirty();
+        if (!data.legacyMigrationChecked && !data.legacyMigrationTried) {
+            data.importLegacy(LegacyCalendarMigration.dataFolder(server));
         }
         return data;
+    }
+
+    void importLegacy(Path dataFolder) {
+        legacyMigrationTried = true;
+        setDirty();
+        for (String legacyId : new String[]{ LEGACY_ABOUTTIME_FILE_ID, LEGACY_TOWNSTEAD_FILE_ID }) {
+            LegacyCalendarMigration.Result legacy = LegacyCalendarMigration.read(dataFolder, legacyId);
+            if (legacy.failed()) return;
+            int before = stickers.size();
+            readStickers(legacy.tag());
+            if (stickers.size() > before) {
+                AboutTime.LOGGER.info("[Calendar] Migrated {} stickers from '{}'", stickers.size() - before, legacyId);
+                break;
+            }
+        }
+        legacyMigrationChecked = true;
     }
 
     //? if >=1.21 {
@@ -63,7 +67,8 @@ public class CalendarStickerSavedData extends SavedData {
     *///?}
         CalendarStickerSavedData data = new CalendarStickerSavedData();
         data.readStickers(tag);
-        data.legacyMigrationChecked = tag.getBoolean("legacyMigrationChecked") || !data.stickers.isEmpty();
+        data.legacyMigrationChecked = tag.contains("legacyMigrationChecked")
+                ? tag.getBoolean("legacyMigrationChecked") : !data.stickers.isEmpty();
         return data;
     }
 

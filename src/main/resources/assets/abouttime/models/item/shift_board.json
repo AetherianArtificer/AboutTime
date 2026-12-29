@@ -1,0 +1,9 @@
+{
+  "parent": "abouttime:block/shift_board",
+  "gui_light": "front",
+  "display": {
+    "gui": { "rotation": [10, 200, 0], "translation": [0, 0, 0], "scale": [0.9, 0.9, 0.9] },
+    "firstperson_righthand": { "rotation": [0, 170, 0], "translation": [0, 2, 0], "scale": [0.4, 0.4, 0.4] },
+    "firstperson_lefthand": { "rotation": [0, 190, 0], "translation": [0, 2, 0], "scale": [0.4, 0.4, 0.4] }
+  }
+}

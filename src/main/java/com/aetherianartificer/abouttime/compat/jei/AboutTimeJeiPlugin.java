@@ -90,6 +90,11 @@ public final class AboutTimeJeiPlugin implements IModPlugin {
                 VanillaTypes.ITEM_STACK,
                 Component.translatable("jei.abouttime.info.date_detector")
         );
+        registration.addIngredientInfo(
+                new ItemStack(AboutTimeRegistry.SHIFT_BOARD_ITEM.get()),
+                VanillaTypes.ITEM_STACK,
+                Component.translatable("jei.abouttime.info.shift_board")
+        );
     }
 
     //? if >=1.21 {

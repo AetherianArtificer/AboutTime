@@ -6,17 +6,19 @@ import com.aetherianartificer.abouttime.api.v1.CalendarApi;
 import com.aetherianartificer.abouttime.api.v1.EventsApi;
 import com.aetherianartificer.abouttime.api.v1.MarkersApi;
 import com.aetherianartificer.abouttime.api.v1.SeasonsApi;
+import com.aetherianartificer.abouttime.api.v1.ShiftsApi;
 import com.aetherianartificer.abouttime.api.v1.TimeApi;
 
 public final class AboutTimeApiV1Impl implements AboutTimeApiV1 {
     private static final int API_VERSION = 1;
-    private static final int API_REVISION = 1;
+    private static final int API_REVISION = 4;
 
     private final CalendarApi calendar = new CalendarApiImpl();
     private final TimeApi time = new TimeApiImpl();
     private final SeasonsApi seasons = new SeasonsApiImpl();
     private final MarkersApi markers = new MarkersApiImpl();
     private final EventsApi events = AboutTimeEvents::subscribe;
+    private final ShiftsApi shifts = new ShiftsApiImpl();
 
     public static void install() {
         ApiHolder.bind(new AboutTimeApiV1Impl());
@@ -29,4 +31,5 @@ public final class AboutTimeApiV1Impl implements AboutTimeApiV1 {
     @Override public SeasonsApi seasons() { return seasons; }
     @Override public MarkersApi markers() { return markers; }
     @Override public EventsApi events() { return events; }
+    @Override public ShiftsApi shifts() { return shifts; }
 }
