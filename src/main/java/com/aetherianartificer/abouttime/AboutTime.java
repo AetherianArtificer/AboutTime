@@ -176,6 +176,7 @@ public class AboutTime {
         WorldCalendarTicker.tick(event.getServer());
         VillagerShifts.tick(event.getServer());
         ShiftBoardServer.tick(event.getServer());
+        CalendarSyncService.tick(event.getServer());
     }
     //?} else if forge {
     /*private void onServerTick(TickEvent.ServerTickEvent event) {
@@ -184,6 +185,7 @@ public class AboutTime {
             WorldCalendarTicker.tick(event.getServer());
             VillagerShifts.tick(event.getServer());
             ShiftBoardServer.tick(event.getServer());
+            CalendarSyncService.tick(event.getServer());
         }
     }
     *///?}
@@ -205,7 +207,9 @@ public class AboutTime {
     }
 
     private void onEntityLeave(EntityLeaveLevelEvent event) {
-        if (!event.getLevel().isClientSide()) VillagerShifts.onEntityLeave(event.getEntity());
+        if (event.getLevel().isClientSide()) return;
+        VillagerShifts.onEntityLeave(event.getEntity());
+        VillagerBirthdays.onEntityLeave(event.getEntity());
     }
 
     private void onBlockBreak(BlockEvent.BreakEvent event) {
@@ -216,6 +220,8 @@ public class AboutTime {
     }
 
     private void onServerStopping(ServerStoppingEvent event) {
+        VillagerBirthdays.onServerStopping(event.getServer());
+        CalendarSyncService.resetSessionState();
         DayLengthController.resetSessionState();
         WorldCalendarTicker.resetSessionState();
         AboutTimeAdvancements.resetSessionState();

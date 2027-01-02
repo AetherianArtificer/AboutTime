@@ -8,13 +8,14 @@ import com.aetherianartificer.abouttime.data.DataPackLang;
 import com.aetherianartificer.abouttime.events.CalendarEventJsonLoader;
 import com.aetherianartificer.abouttime.events.CalendarMarker;
 import com.aetherianartificer.abouttime.events.CalendarMarkers;
-import com.aetherianartificer.abouttime.switchboard.AboutTimeSettings;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.Nullable;
 
 import java.lang.reflect.Method;
@@ -51,6 +52,7 @@ public final class TownsteadBridge {
     @Nullable private static Object chroniclesApi;
     @Nullable private static Method villagerSnapshotMethod;
     @Nullable private static Method villagesAllMethod;
+    @Nullable private static Method villagesWithinMethod;
     @Nullable private static Method chroniclesRecentMethod;
 
     private TownsteadBridge() {}
@@ -73,7 +75,7 @@ public final class TownsteadBridge {
         ensureResolved();
         if (apiInstance == null) return;
         CalendarMarkers.registerProvider(SOURCE_ID, TownsteadBridge::collectMonthMarkers);
-        AboutTime.LOGGER.info("[Compat] Registered Townstead birthdays, Founder's Days, and Chronicle markers (legacyCalendar={})",
+        AboutTime.LOGGER.info("[Compat] Registered Townstead Founder's Days and Chronicle markers (legacyCalendar={})",
                 hasLegacyCalendar());
     }
 
@@ -83,66 +85,56 @@ public final class TownsteadBridge {
         if (apiInstance == null) return List.of();
 
         List<CalendarMarker> out = new ArrayList<>();
-        CalendarDate today = AboutTimeCalendar.today(server);
-        if (today == CalendarDate.UNKNOWN) return out;
-        long todayWorldDay = AboutTimeCalendar.worldDay(server);
-
-        if (AboutTimeSettings.villagerBirthdays()) {
-            collectVillagerBirthdays(server, today, todayWorldDay, year, monthIndex, out);
-        }
+        if (AboutTimeCalendar.today(server) == CalendarDate.UNKNOWN) return out;
         collectVillageFoundersDays(server, year, monthIndex, out);
         collectChronicleMarkers(server, year, monthIndex, out);
         return out;
     }
 
-    private static void collectVillagerBirthdays(MinecraftServer server, CalendarDate today, long todayWorldDay,
-                                                 int year, int monthIndex, List<CalendarMarker> out) {
-        if (villagersApi == null || villagerSnapshotMethod == null) return;
-        Set<UUID> seen = new HashSet<>();
-        for (ServerLevel level : server.getAllLevels()) {
-            for (Entity entity : level.getAllEntities()) {
-                if (!seen.add(entity.getUUID())) continue;
-                try {
-                    Object optObj = villagerSnapshotMethod.invoke(villagersApi, entity);
-                    if (!(optObj instanceof Optional<?> opt) || opt.isEmpty()) continue;
-                    Object snap = opt.get();
+    /** A village and everyone who lives there, whether they're loaded or not. */
+    record Town(String id, Set<UUID> residents) {}
 
-                    if (Boolean.TRUE.equals(invokeNoArg(snap, "player"))) continue;
-                    Object ageDaysObj = invokeNoArg(snap, "biologicalAgeDays");
-                    if (!(ageDaysObj instanceof Number ageNum)) continue;
-                    long bioAgeDays = ageNum.longValue();
-                    if (bioAgeDays < 0L) continue;
+    /** Null outside of every village. */
+    @Nullable
+    static Town townAt(ServerLevel level, BlockPos pos) {
+        if (!isLoaded()) return null;
+        ensureResolved();
+        if (villagesApi == null || villagesWithinMethod == null) return null;
+        try {
+            Object village = ((Optional<?>) villagesWithinMethod.invoke(villagesApi, level, pos)).orElse(null);
+            if (village == null || !(invokeNoArg(village, "residents") instanceof Collection<?> residents)) return null;
+            Set<UUID> ids = new HashSet<>();
+            for (Object resident : residents) ids.add((UUID) resident);
+            return new Town(String.valueOf(invokeNoArg(village, "id")), ids);
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            AboutTime.LOGGER.debug("[Compat] Could not read Townstead village", e);
+            return null;
+        }
+    }
 
-                    long birthWorldDay = todayWorldDay - bioAgeDays;
-                    CalendarDate dob = AboutTimeCalendar.dateOf(server, birthWorldDay);
-                    if (dob == CalendarDate.UNKNOWN || dob.monthIndex() != monthIndex) continue;
+    @Nullable
+    static Birthday birthday(Entity entity) {
+        MinecraftServer server = entity.getServer();
+        if (server == null) return null;
+        ensureResolved();
+        if (villagersApi == null || villagerSnapshotMethod == null) return null;
+        try {
+            Object villager = ((Optional<?>) villagerSnapshotMethod.invoke(villagersApi, entity)).orElse(null);
+            if (villager == null || !(invokeNoArg(villager, "biologicalAgeDays") instanceof Number age)) return null;
+            // Townstead gives grown villagers an age a moment after they first load.
+            if (age.longValue() <= 0L && !(entity instanceof LivingEntity living && living.isBaby())) return null;
 
-                    String name = stringOrEmpty(invokeNoArg(snap, "name"));
-                    if (name.isEmpty()) name = entity.getDisplayName().getString();
-                    boolean ageless = Boolean.TRUE.equals(invokeNoArg(snap, "ageless"))
-                            || Boolean.TRUE.equals(invokeNoArg(snap, "immortal"));
-                    int apparentYears = intOrZero(invokeNoArg(snap, "apparentAgeYears"));
-                    int turning = apparentYears + Math.max(0, year - today.year());
-
-                    Component title = Component.translatableWithFallback(
-                            "abouttime.marker.birthday", "%s's Birthday", name);
-                    Component desc = (!ageless && turning > 0)
-                            ? Component.translatableWithFallback("abouttime.marker.birthday_age", "Turning %s", turning)
-                            : Component.empty();
-
-                    out.add(CalendarMarker.fromComponents(
-                            "townstead:birthday:" + entity.getUUID(),
-                            SOURCE_ID,
-                            "birthday",
-                            title,
-                            desc,
-                            "minecraft:cake",
-                            CalendarEventJsonLoader.defaultColorFor("birthday"),
-                            year, monthIndex, dob.dayOfMonth(),
-                            false
-                    ));
-                } catch (Throwable ignored) {}
-            }
+            String name = stringOrEmpty(invokeNoArg(villager, "name"));
+            if (name.isEmpty()) name = entity.getDisplayName().getString();
+            boolean ageless = Boolean.TRUE.equals(invokeNoArg(villager, "ageless"))
+                    || Boolean.TRUE.equals(invokeNoArg(villager, "immortal"));
+            int bornYear = AboutTimeCalendar.today(server).year() - intOrZero(invokeNoArg(villager, "apparentAgeYears"));
+            return new Birthday(name, AboutTimeCalendar.lifeDay(server) - age.longValue(),
+                    ageless ? Birthday.AGELESS : bornYear, true,
+                    entity.level().dimension().location().toString(), entity.blockPosition());
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            AboutTime.LOGGER.debug("[Compat] Could not read Townstead villager", e);
+            return null;
         }
     }
 
@@ -339,6 +331,7 @@ public final class TownsteadBridge {
                     if (villagesApi != null) {
                         Class<?> villagesIface = Class.forName("com.aetherianartificer.townstead.api.v1.VillagesApi");
                         villagesAllMethod = villagesIface.getMethod("all", ServerLevel.class);
+                        villagesWithinMethod = villagesIface.getMethod("within", ServerLevel.class, BlockPos.class);
                     }
                     if (chroniclesApi != null) {
                         Class<?> chroniclesIface = Class.forName("com.aetherianartificer.townstead.api.v1.ChroniclesApi");

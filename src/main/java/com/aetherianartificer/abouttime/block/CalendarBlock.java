@@ -1,6 +1,7 @@
 package com.aetherianartificer.abouttime.block;
 
 import com.aetherianartificer.abouttime.AboutTimeRegistry;
+import com.aetherianartificer.abouttime.CalendarSyncService;
 import com.aetherianartificer.abouttime.advancement.AboutTimeAdvancements;
 import com.aetherianartificer.abouttime.calendar.AboutTimeCalendar;
 import com.aetherianartificer.abouttime.calendar.CalendarDate;
@@ -307,6 +308,7 @@ public class CalendarBlock extends Block implements SimpleWaterloggedBlock, Enti
                     : CalendarStyle.DEFAULT;
             com.aetherianartificer.abouttime.client.gui.calendar.CalendarScreenOpener.open(style);
         } else if (player instanceof ServerPlayer sp) {
+            CalendarSyncService.showMarkers(sp, sp.serverLevel(), pos);
             AboutTimeAdvancements.onCalendarOpened(sp);
         }
     }

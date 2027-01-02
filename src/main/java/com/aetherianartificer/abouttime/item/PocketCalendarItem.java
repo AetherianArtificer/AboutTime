@@ -1,5 +1,6 @@
 package com.aetherianartificer.abouttime.item;
 
+import com.aetherianartificer.abouttime.CalendarSyncService;
 import com.aetherianartificer.abouttime.advancement.AboutTimeAdvancements;
 import com.aetherianartificer.abouttime.calendar.CalendarClientStore;
 import com.aetherianartificer.abouttime.calendar.CalendarDateFormatter;
@@ -32,6 +33,7 @@ public class PocketCalendarItem extends Item {
         if (level.isClientSide()) {
             com.aetherianartificer.abouttime.client.gui.calendar.CalendarScreenOpener.open();
         } else if (player instanceof ServerPlayer sp) {
+            CalendarSyncService.showMarkers(sp, sp.serverLevel(), sp.blockPosition());
             AboutTimeAdvancements.onCalendarOpened(sp);
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());

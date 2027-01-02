@@ -40,9 +40,14 @@ public final class CalendarMarkers {
     }
 
     public static List<CalendarMarker> forMonth(MinecraftServer server, int year, int monthIndex) {
+        return forMonth(server, year, monthIndex, "");
+    }
+
+    private static List<CalendarMarker> forMonth(MinecraftServer server, int year, int monthIndex, String skippedSource) {
         if (server == null) return List.of();
         List<CalendarMarker> out = new ArrayList<>();
         for (Map.Entry<String, Provider> entry : PROVIDERS.entrySet()) {
+            if (entry.getKey().equals(skippedSource)) continue;
             try {
                 List<CalendarMarker> list = entry.getValue().markersForMonth(server, year, monthIndex);
                 if (list != null) out.addAll(list);
@@ -68,7 +73,7 @@ public final class CalendarMarkers {
         return forDay(server, today.year(), today.monthIndex(), today.dayOfMonth());
     }
 
-    public static List<CalendarMarker> forCurrentYear(MinecraftServer server) {
+    public static List<CalendarMarker> forCurrentYear(MinecraftServer server, String skippedSource) {
         if (server == null) return List.of();
         CalendarDate today = AboutTimeCalendar.today(server);
         CalendarProfile profile = AboutTimeCalendar.activeProfile(server);
@@ -77,7 +82,7 @@ public final class CalendarMarkers {
         int monthCount = profile.monthsForYear(year).size();
         List<CalendarMarker> out = new ArrayList<>();
         for (int m = 1; m <= monthCount; m++) {
-            out.addAll(forMonth(server, year, m));
+            out.addAll(forMonth(server, year, m, skippedSource));
         }
         return out;
     }
